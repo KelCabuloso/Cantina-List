@@ -11,9 +11,11 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Caixa de Cantina" />
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon.png?v=2" />
+  <link rel="shortcut icon" type="image/png" href="./icon.png?v=4" />
+  <link rel="icon" type="image/png" sizes="512x512" href="./icon.png?v=4" />
   <link id="pwa-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%231D4ED8'/%3E%3Crect x='110' y='218' width='20' height='84' fill='%230A2463'/%3E%3Crect x='382' y='218' width='20' height='84' fill='%230A2463'/%3E%3Cpath d='M114 114H170.8L146.8 202A36.4 36.4 0 0 1 74 202Z' fill='%23FFFFFF'/%3E%3Cpath d='M170.8 114H227.6L219.6 202A36.4 36.4 0 0 1 146.8 202Z' fill='%230A2463'/%3E%3Cpath d='M227.6 114H284.4L292.4 202A36.4 36.4 0 0 1 219.6 202Z' fill='%23FFFFFF'/%3E%3Cpath d='M284.4 114H341.2L365.2 202A36.4 36.4 0 0 1 292.4 202Z' fill='%230A2463'/%3E%3Cpath d='M341.2 114H398L438 202A36.4 36.4 0 0 1 365.2 202Z' fill='%23FFFFFF'/%3E%3Crect x='74' y='288' width='364' height='26' rx='13' fill='%23FFFFFF'/%3E%3Crect x='96' y='304' width='320' height='98' rx='8' fill='%23FFFFFF'/%3E%3Crect x='74' y='394' width='364' height='20' rx='10' fill='%230A2463'/%3E%3Cpath d='M188 250C206 250 248 308 248 344C248 378 222 396 188 396C154 396 128 378 128 344C128 308 170 250 188 250Z' fill='%23FFFFFF' stroke='%230A2463' stroke-width='20' stroke-linejoin='round'/%3E%3Ctext x='330' y='374' text-anchor='middle' fill='%230A2463' font-family='Inter,Arial,sans-serif' font-size='84' font-weight='900' letter-spacing='-3'%3ER%24%3C/text%3E%3C/svg%3E" />
-  <link id="pwa-apple-icon" rel="apple-touch-icon" sizes="180x180" href="./icon.png?v=2" />
+  <link id="pwa-apple-icon" rel="apple-touch-icon" sizes="180x180" href="./icon.png?v=4" />
+  <link rel="apple-touch-icon-precomposed" sizes="180x180" href="./icon.png?v=4" />
   <link id="pwa-manifest" rel="manifest" href="" />
 
   <!-- Fonte Inter -->
@@ -174,6 +176,15 @@
         <div id="days-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
       </section>
     </main>
+
+    <!-- Rodapé discreto com versão atual e atalho para baixar o icon.png -->
+    <footer class="py-4 px-4 text-center text-[11px] font-medium text-slate-400 select-none">
+      <span>Caixa de Cantina v1.5</span>
+      <span class="mx-1.5 text-slate-300">·</span>
+      <button id="btn-download-icon" type="button" class="underline hover:text-royal-600 transition">
+        Baixar icon.png
+      </button>
+    </footer>
   </div>
 
   <!-- ===================================================================== -->
@@ -950,21 +961,26 @@
         return canvas.toDataURL('image/png');
       }
 
+      function downloadAppIcon() {
+        try {
+          const icon512 = createAppIconDataUrl(512);
+          if (!icon512) return;
+          const dl = document.createElement('a');
+          dl.download = 'icon.png';
+          dl.href = icon512;
+          document.body.appendChild(dl);
+          dl.click();
+          document.body.removeChild(dl);
+          showToast('icon.png baixado!');
+        } catch (err) {
+          console.error('Erro ao baixar ícone:', err);
+          showToast('Erro ao gerar ícone');
+        }
+      }
+
       function initPWA() {
         try {
           const icon192 = createAppIconDataUrl(192);
-          const icon512 = createAppIconDataUrl(512);
-
-          // Atalho oculto: abrir com ?baixar-icone baixa o icon.png (512x512) pronto para subir no GitHub
-          if (new URLSearchParams(window.location.search).has('baixar-icone') && icon512) {
-            const dl = document.createElement('a');
-            dl.download = 'icon.png';
-            dl.href = icon512;
-            document.body.appendChild(dl);
-            dl.click();
-            document.body.removeChild(dl);
-            setTimeout(() => showToast('icon.png baixado!'), 300);
-          }
 
           const baseUrl = window.location.href.split('?')[0].replace(/[^/]*$/, '');
           const manifestData = {
@@ -976,7 +992,7 @@
             background_color: '#F8FAFC',
             theme_color: '#1D4ED8',
             icons: [
-              { src: `${baseUrl}icon.png?v=2`, sizes: '512x512', type: 'image/png', purpose: 'any maskable' },
+              { src: `${baseUrl}icon.png?v=4`, sizes: '512x512', type: 'image/png', purpose: 'any maskable' },
               { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' }
             ]
           };
@@ -1656,6 +1672,12 @@
       // ===================================================================
 
       function bindEvents() {
+        // Baixar icon.png pelo rodapé (com clique real para o Safari não bloquear)
+        const btnDownloadIcon = document.getElementById('btn-download-icon');
+        if (btnDownloadIcon) {
+          btnDownloadIcon.addEventListener('click', downloadAppIcon);
+        }
+
         // Instalar app (PWA)
         document.getElementById('btn-install-app').addEventListener('click', async () => {
           if (deferredInstallPrompt) {
