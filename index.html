@@ -1,0 +1,1635 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Caixa de Cantina</title>
+
+  <!-- Fonte Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            royal: {
+              50: '#EFF6FF',
+              100: '#DBEAFE',
+              200: '#BFDBFE',
+              300: '#93C5FD',
+              400: '#60A5FA',
+              500: '#3B82F6',
+              600: '#2563EB',
+              700: '#1D4ED8',
+              800: '#1E40AF',
+              900: '#1E3A8A',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #F8FAFC;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    input[type='number']::-webkit-inner-spin-button,
+    input[type='number']::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type='number'] {
+      -moz-appearance: textfield;
+    }
+    @keyframes fadeInScale {
+      from { opacity: 0; transform: scale(0.96) translateY(6px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-modal {
+      animation: fadeInScale 0.18s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-[#F8FAFC] text-slate-800 antialiased min-h-screen selection:bg-royal-200 selection:text-royal-900">
+
+  <!-- ===================================================================== -->
+  <!-- TELA 1: HOME                                                          -->
+  <!-- ===================================================================== -->
+  <div id="view-home" class="min-h-screen flex flex-col">
+    <header class="bg-white/90 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-20">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-xl bg-royal-700 text-white flex items-center justify-center shadow-sm shadow-royal-700/25">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+            </svg>
+          </div>
+          <span class="font-extrabold text-slate-900 text-base tracking-tight">Caixa de Cantina</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-12">
+      <!-- Hero: Começar dia -->
+      <section class="flex flex-col items-center text-center">
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-6">
+          Começar dia
+        </h1>
+
+        <button
+          id="btn-start-day"
+          type="button"
+          title="Começar novo dia"
+          aria-label="Começar novo dia"
+          class="group w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-gradient-to-br from-royal-600 to-royal-700 hover:from-royal-500 hover:to-royal-700 active:scale-95 text-white shadow-xl shadow-royal-700/30 hover:shadow-2xl hover:shadow-royal-700/40 flex items-center justify-center transition-all duration-200 focus:outline-none focus:ring-4 focus:ring-royal-300"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-14 h-14 sm:w-16 sm:h-16 transition-transform duration-200 group-hover:scale-110" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+          </svg>
+        </button>
+      </section>
+
+      <!-- Grade de dias anteriores -->
+      <section id="home-days-section" class="space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-200 pb-2.5">
+          <div class="flex items-center gap-2 text-slate-700 font-bold text-sm">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-royal-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+            <span>Histórico</span>
+          </div>
+          <span id="home-days-count" class="text-xs font-bold text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-full tabular-nums">0</span>
+        </div>
+
+        <div id="home-days-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+        <div id="home-empty-state" class="hidden py-10 text-center text-slate-400">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 mx-auto mb-2 opacity-40" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TELA 2: DIA DA CANTINA                                                -->
+  <!-- ===================================================================== -->
+  <div id="view-day" class="hidden min-h-screen flex flex-col">
+
+    <!-- Cabeçalho Fixo Minimalista -->
+    <header class="bg-white/95 backdrop-blur-md border-b border-slate-200 sticky top-0 z-30">
+      <div class="max-w-[1440px] mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4">
+
+        <!-- Esquerda: Voltar + Título -->
+        <div class="flex items-center gap-2 min-w-0 flex-1">
+          <button
+            id="btn-back-home"
+            type="button"
+            title="Voltar ao início"
+            aria-label="Voltar ao início"
+            class="w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 flex items-center justify-center transition shrink-0"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+          <h2 id="day-title-display" class="font-extrabold text-slate-900 text-sm sm:text-base truncate">
+            Cantina
+          </h2>
+        </div>
+
+        <!-- Centro: Seletor Segmentado (Pedidos | Relatório) -->
+        <div class="flex items-center bg-slate-100 p-1 rounded-2xl shrink-0">
+          <button
+            id="tab-btn-orders"
+            type="button"
+            title="Pedidos"
+            class="px-3 sm:px-4 py-1.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 transition bg-white text-royal-700 shadow-sm"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+            </svg>
+            <span class="hidden sm:inline">Pedidos</span>
+          </button>
+          <button
+            id="tab-btn-report"
+            type="button"
+            title="Relatório"
+            class="px-3 sm:px-4 py-1.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 transition text-slate-500 hover:text-slate-900"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+            </svg>
+            <span class="hidden sm:inline">Relatório</span>
+          </button>
+        </div>
+
+        <!-- Direita: Valor Unitário do Salgado -->
+        <div class="flex items-center justify-end flex-1">
+          <div class="flex items-center gap-1.5 bg-royal-50 border border-royal-200 rounded-xl px-2.5 py-1.5" title="Valor unitário do salgado">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-royal-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
+            </svg>
+            <span class="text-xs font-bold text-royal-700 hidden md:inline">R$</span>
+            <input
+              id="header-salgado-price"
+              type="text"
+              inputmode="decimal"
+              value="5,00"
+              aria-label="Valor do salgado"
+              class="w-16 sm:w-20 px-2 py-0.5 rounded-lg bg-white border border-royal-200 text-right font-extrabold text-royal-900 text-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-royal-500"
+            />
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="flex-1 w-full max-w-[1440px] mx-auto px-3 sm:px-6 py-5 sm:py-6 pb-24 lg:pb-10">
+
+      <!-- ================================================================= -->
+      <!-- ABA 1: PEDIDOS (GRID 3 COLUNAS NO DESKTOP -> LISTA CENTRALIZADA)  -->
+      <!-- ================================================================= -->
+      <div id="panel-orders" class="grid grid-cols-1 lg:grid-cols-[1fr_minmax(0,660px)_290px] xl:grid-cols-[1fr_minmax(0,720px)_1fr] gap-6 items-start">
+
+        <!-- Espaçador esquerdo (mantém a lista estritamente centralizada no desktop) -->
+        <div class="hidden lg:block" aria-hidden="true"></div>
+
+        <!-- COLUNA CENTRAL: NOVO PEDIDO + FILTROS + LISTA -->
+        <div class="space-y-5 min-w-0 w-full">
+
+          <!-- CARD NOVO PEDIDO -->
+          <section class="bg-white rounded-3xl border border-slate-200 shadow-sm p-4 sm:p-5">
+            <form id="form-add-order" class="space-y-4">
+              <!-- Linha 1: Cliente + Quantidade + Total -->
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-start">
+
+                <!-- Cliente -->
+                <div class="md:col-span-5 min-w-0">
+                  <div class="relative">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                    </svg>
+                    <input
+                      id="input-client-name"
+                      type="text"
+                      required
+                      autocomplete="off"
+                      placeholder="Cliente"
+                      aria-label="Nome do cliente"
+                      class="w-full h-11 pl-10 pr-3.5 rounded-2xl border border-slate-200 bg-slate-50 text-base text-slate-900 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-royal-500 focus:border-royal-500 transition"
+                    />
+                  </div>
+                </div>
+
+                <!-- Quantidade + Atalhos 1..5 -->
+                <div class="md:col-span-4 min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <button
+                      id="btn-qty-minus"
+                      type="button"
+                      title="Diminuir"
+                      aria-label="Diminuir quantidade"
+                      class="w-11 h-11 shrink-0 rounded-2xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 font-bold text-xl flex items-center justify-center transition select-none"
+                    >−</button>
+                    <input
+                      id="input-order-qty"
+                      type="number"
+                      min="1"
+                      value="1"
+                      required
+                      aria-label="Quantidade"
+                      class="w-14 flex-1 min-w-0 h-11 text-center font-extrabold text-lg text-slate-900 bg-slate-50 border border-slate-200 rounded-2xl tabular-nums focus:bg-white focus:outline-none focus:ring-2 focus:ring-royal-500"
+                    />
+                    <button
+                      id="btn-qty-plus"
+                      type="button"
+                      title="Aumentar"
+                      aria-label="Aumentar quantidade"
+                      class="w-11 h-11 shrink-0 rounded-2xl bg-royal-100 hover:bg-royal-200 active:scale-95 text-royal-700 font-bold text-xl flex items-center justify-center transition select-none"
+                    >+</button>
+                  </div>
+                  <!-- Atalhos numéricos minimalistas (sem texto) -->
+                  <div class="grid grid-cols-5 gap-1 mt-1.5">
+                    <button type="button" data-quick-qty="1" class="quick-qty-btn py-1 rounded-lg bg-slate-100 hover:bg-royal-100 hover:text-royal-800 text-slate-600 text-xs font-bold transition">1</button>
+                    <button type="button" data-quick-qty="2" class="quick-qty-btn py-1 rounded-lg bg-slate-100 hover:bg-royal-100 hover:text-royal-800 text-slate-600 text-xs font-bold transition">2</button>
+                    <button type="button" data-quick-qty="3" class="quick-qty-btn py-1 rounded-lg bg-slate-100 hover:bg-royal-100 hover:text-royal-800 text-slate-600 text-xs font-bold transition">3</button>
+                    <button type="button" data-quick-qty="4" class="quick-qty-btn py-1 rounded-lg bg-slate-100 hover:bg-royal-100 hover:text-royal-800 text-slate-600 text-xs font-bold transition">4</button>
+                    <button type="button" data-quick-qty="5" class="quick-qty-btn py-1 rounded-lg bg-slate-100 hover:bg-royal-100 hover:text-royal-800 text-slate-600 text-xs font-bold transition">5</button>
+                  </div>
+                </div>
+
+                <!-- Total -->
+                <div class="md:col-span-3 min-w-0">
+                  <div class="h-11 bg-royal-50 border border-royal-200 rounded-2xl px-3 flex items-center justify-center">
+                    <span id="new-order-total-preview" class="text-lg font-extrabold text-royal-800 whitespace-nowrap tabular-nums">R$ 5,00</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Linha 2: Toggle Status + Botão Adicionar -->
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-1">
+                <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-2xl">
+                  <button
+                    id="toggle-status-pending"
+                    type="button"
+                    class="flex-1 sm:flex-none px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-amber-500 text-white shadow-sm flex items-center justify-center gap-1.5"
+                  >
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    A pagar
+                  </button>
+                  <button
+                    id="toggle-status-paid"
+                    type="button"
+                    class="flex-1 sm:flex-none px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1.5"
+                  >
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                    Pago
+                  </button>
+                </div>
+
+                <button
+                  type="submit"
+                  class="w-full sm:w-auto px-6 py-2.5 rounded-2xl bg-royal-700 hover:bg-royal-800 active:scale-[0.98] text-white font-bold text-sm sm:text-base shadow-md shadow-royal-700/20 transition flex items-center justify-center gap-1.5"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                  </svg>
+                  Adicionar
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <!-- FILTROS E BUSCA -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
+            <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5 sm:pb-0">
+              <button type="button" data-filter="all" class="filter-btn px-3 py-1.5 rounded-full text-xs font-bold transition bg-royal-700 text-white shadow-sm flex items-center gap-1.5 whitespace-nowrap">
+                <span>Todos</span>
+                <span id="count-all" class="tabular-nums opacity-90">0</span>
+              </button>
+              <button type="button" data-filter="pending" class="filter-btn px-3 py-1.5 rounded-full text-xs font-bold transition bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 flex items-center gap-1.5 whitespace-nowrap">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-amber-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span id="count-pending" class="tabular-nums">0</span>
+              </button>
+              <button type="button" data-filter="paid" class="filter-btn px-3 py-1.5 rounded-full text-xs font-bold transition bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 flex items-center gap-1.5 whitespace-nowrap">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                <span id="count-paid" class="tabular-nums">0</span>
+              </button>
+            </div>
+
+            <div class="relative w-full sm:w-52">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z" />
+              </svg>
+              <input
+                id="input-search-orders"
+                type="search"
+                aria-label="Buscar cliente"
+                placeholder="Buscar..."
+                class="w-full pl-9 pr-3 py-1.5 rounded-full bg-white border border-slate-200 text-xs sm:text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-royal-500"
+              />
+            </div>
+          </div>
+
+          <!-- LISTA DE PEDIDOS -->
+          <section class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+            <div id="orders-list" class="divide-y divide-slate-100"></div>
+
+            <div id="orders-empty-state" class="hidden py-12 text-center text-slate-300">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+              </svg>
+            </div>
+          </section>
+        </div>
+
+        <!-- COLUNA DIREITA (DESKTOP): CALCULADORA MINIMALISTA MODO CLARO -->
+        <aside class="hidden lg:flex justify-end sticky top-24">
+          <div id="calc-desktop-slot" class="w-[280px]">
+            <!-- WIDGET DA CALCULADORA APPLE LIGHT -->
+            <div id="apple-calc-widget" class="bg-[#EFEFF4] text-slate-800 rounded-3xl border border-slate-200/90 shadow-md p-4 select-none opacity-35 hover:opacity-75 transition-all duration-300">
+
+              <!-- Badge de cliente (só aparece ao selecionar um cliente da lista) -->
+              <div id="calc-client-bar" class="hidden flex items-center justify-between gap-2 mb-2.5 px-2.5 py-1.5 rounded-xl bg-royal-100/80 text-royal-900 border border-royal-200/80">
+                <span id="calc-client-name" class="text-xs font-bold truncate"></span>
+                <button
+                  id="btn-calc-reset-context"
+                  type="button"
+                  title="Desmarcar cliente"
+                  aria-label="Desmarcar cliente"
+                  class="w-5 h-5 rounded-full bg-royal-200/80 hover:bg-royal-300 text-royal-900 flex items-center justify-center text-xs font-bold shrink-0 transition"
+                >×</button>
+              </div>
+
+              <!-- Visor Minimalista -->
+              <div class="bg-white rounded-2xl px-3.5 py-3 mb-3 tabular-nums border border-slate-200/70 shadow-sm space-y-1.5">
+                <!-- Linha 1: Total sincronizado -->
+                <div class="flex items-center justify-between text-xs text-slate-400 font-semibold">
+                  <span>Total</span>
+                  <span id="calc-display-total" class="text-slate-600 font-bold text-sm">R$ 5,00</span>
+                </div>
+
+                <!-- Linha 2: Troco pra -->
+                <div class="flex items-center justify-between gap-2 pt-0.5">
+                  <span class="text-xs font-bold text-slate-500">Troco pra</span>
+                  <span id="calc-display-received" class="text-2xl font-extrabold text-slate-900 tracking-tight">R$ 0,00</span>
+                </div>
+
+                <!-- Área de Troco (OCULTA quando recebido == 0) -->
+                <div id="calc-change-box" class="hidden pt-2 mt-1 border-t border-slate-100 space-y-2">
+                  <div id="calc-change-pill" class="rounded-xl px-3 py-2 flex items-center justify-between gap-2">
+                    <span id="calc-change-icon" class="shrink-0"></span>
+                    <span id="calc-change-value" class="text-xl font-extrabold tracking-tight"></span>
+                  </div>
+
+                  <!-- Botão 1-clique para marcar pedido selecionado como pago (quando recebido >= total) -->
+                  <div id="calc-confirm-wrap" class="hidden">
+                    <button
+                      id="btn-calc-confirm-pay"
+                      type="button"
+                      title="Confirmar pagamento"
+                      class="w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white font-bold text-xs transition flex items-center justify-center gap-1.5 shadow-sm"
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                      </svg>
+                      Pago
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Teclado Apple Light (4 colunas) -->
+              <div class="grid grid-cols-4 gap-2">
+                <!-- Linha 1 -->
+                <button type="button" data-calc-action="ac" title="Limpar" class="h-11 rounded-full bg-[#E2E8F0] hover:bg-slate-300 active:scale-95 text-slate-700 font-bold text-sm transition flex items-center justify-center">C</button>
+                <button type="button" data-calc-action="backspace" title="Apagar" aria-label="Apagar" class="h-11 rounded-full bg-[#E2E8F0] hover:bg-slate-300 active:scale-95 text-slate-700 font-bold transition flex items-center justify-center">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2M3 12l6.414 6.414a2 2 0 001.414.586H19a2 2 0 002-2V7a2 2 0 00-2-2h-8.172a2 2 0 00-1.414.586L3 12z" />
+                  </svg>
+                </button>
+                <button type="button" data-calc-action="exact" title="Valor exato" aria-label="Valor exato" class="h-11 rounded-full bg-[#E2E8F0] hover:bg-slate-300 active:scale-95 text-slate-700 font-bold transition flex items-center justify-center">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                </button>
+                <button type="button" data-calc-bill="5" class="h-11 rounded-full bg-royal-600 hover:bg-royal-700 active:scale-95 text-white font-bold text-xs transition flex items-center justify-center shadow-sm">+5</button>
+
+                <!-- Linha 2 -->
+                <button type="button" data-calc-digit="7" class="h-11 rounded-full bg-white hover:bg-slate-50 active:scale-95 text-slate-800 font-semibold text-lg shadow-sm transition flex items-center justify-center">7</button>
+                <button type="button" data-calc-digit="8" class="h-11 rounded-full bg-white hover:bg-slate-50 active:scale-95 text-slate-800 font-semibold text-lg shadow-sm transition flex items-center justify-center">8</button>
+                <button type="button" data-calc-digit="9" class="h-11 rounded-full bg-white hover:bg-slate-50 active:scale-95 text-slate-800 font-semibold text-lg shadow-sm transition flex items-center justify-center">9</button>
+                <button type="button" data-calc-bill="10" class="h-11 rounded-full bg-royal-600 hover:bg-royal-700 active:scale-95 text-white font-bold text-xs transition flex items-center justify-center shadow-sm">+10</button>
+
+                <!-- Linha 3 -->
+                <button type="button" data-calc-digit="4" class="h-11 rounded-full bg-white hover:bg-slate-50 active:scale-95 text-slate-800 font-semibold text-lg shadow-sm transition flex items-center justify-center">4</button>
+                <button type="button" data-calc-digit="5" class="h-11 rounded-full bg-white hover:bg-slate-50 active:scale-95 text-slate-800 font-semibold text-lg shadow-sm transition flex items-center justify-center">5</button>
+                <button type="button" data-calc-digit="6" class="h-11 rounded-full bg-white hover:bg-slate-50 active:scale-95 text-slate-800 font-semibold text-lg shadow-sm transition flex items-center justify-center">6</button>
+                <button type="button" data-calc-bill="20" class="h-11 rounded-full bg-royal-600 hover:bg-royal-700 active:scale-95 text-white font-bold text-xs transition flex items-center justify-center shadow-sm">+20</button>
+
+                <!-- Linha 4 -->
+                <button type="button" data-calc-digit="1" class="h-11 rounded-full bg-white hover:bg-slate-50 active:scale-95 text-slate-800 font-semibold text-lg shadow-sm transition flex items-center justify-center">1</button>
+                <button type="button" data-calc-digit="2" class="h-11 rounded-full bg-white hover:bg-slate-50 active:scale-95 text-slate-800 font-semibold text-lg shadow-sm transition flex items-center justify-center">2</button>
+                <button type="button" data-calc-digit="3" class="h-11 rounded-full bg-white hover:bg-slate-50 active:scale-95 text-slate-800 font-semibold text-lg shadow-sm transition flex items-center justify-center">3</button>
+                <button type="button" data-calc-bill="50" class="h-11 rounded-full bg-royal-600 hover:bg-royal-700 active:scale-95 text-white font-bold text-xs transition flex items-center justify-center shadow-sm">+50</button>
+
+                <!-- Linha 5 -->
+                <button type="button" data-calc-digit="0" class="col-span-2 h-11 rounded-full bg-white hover:bg-slate-50 active:scale-95 text-slate-800 font-semibold text-lg shadow-sm transition flex items-center justify-start pl-5">0</button>
+                <button type="button" data-calc-digit="," class="h-11 rounded-full bg-white hover:bg-slate-50 active:scale-95 text-slate-800 font-semibold text-lg shadow-sm transition flex items-center justify-center">,</button>
+                <button type="button" data-calc-bill="100" class="h-11 rounded-full bg-royal-600 hover:bg-royal-700 active:scale-95 text-white font-bold text-xs transition flex items-center justify-center shadow-sm">+100</button>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- ABA 2: RELATÓRIO                                                  -->
+      <!-- ================================================================= -->
+      <div id="panel-report" class="hidden space-y-5 max-w-3xl mx-auto">
+
+        <!-- 4 Cards de Métricas -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          <!-- Pagos -->
+          <div class="bg-white rounded-3xl border border-slate-200 p-4 sm:p-5 shadow-sm">
+            <div class="flex items-center justify-between text-emerald-600 mb-2">
+              <span class="text-xs font-bold uppercase tracking-wider">Pagos</span>
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </div>
+            <div id="rep-paid-count" class="text-2xl sm:text-3xl font-extrabold text-slate-900 tabular-nums">0</div>
+            <div id="rep-paid-value" class="text-xs sm:text-sm font-bold text-emerald-600 mt-0.5 tabular-nums">R$ 0,00</div>
+          </div>
+
+          <!-- A pagar -->
+          <div class="bg-white rounded-3xl border border-slate-200 p-4 sm:p-5 shadow-sm">
+            <div class="flex items-center justify-between text-amber-500 mb-2">
+              <span class="text-xs font-bold uppercase tracking-wider">A pagar</span>
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <div id="rep-pending-count" class="text-2xl sm:text-3xl font-extrabold text-slate-900 tabular-nums">0</div>
+            <div id="rep-pending-value" class="text-xs sm:text-sm font-bold text-amber-600 mt-0.5 tabular-nums">R$ 0,00</div>
+          </div>
+
+          <!-- Salgados -->
+          <div class="bg-white rounded-3xl border border-slate-200 p-4 sm:p-5 shadow-sm">
+            <div class="flex items-center justify-between text-slate-500 mb-2">
+              <span class="text-xs font-bold uppercase tracking-wider">Salgados</span>
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+              </svg>
+            </div>
+            <div id="rep-total-salgados" class="text-2xl sm:text-3xl font-extrabold text-slate-900 tabular-nums">0</div>
+            <div id="rep-unit-price" class="text-xs sm:text-sm font-semibold text-slate-400 mt-0.5 tabular-nums">R$ 0,00</div>
+          </div>
+
+          <!-- Total Geral -->
+          <div class="bg-gradient-to-br from-royal-600 to-royal-700 rounded-3xl p-4 sm:p-5 shadow-md shadow-royal-700/20 text-white">
+            <div class="flex items-center justify-between text-royal-100 mb-2">
+              <span class="text-xs font-bold uppercase tracking-wider">Total</span>
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <div id="rep-total-value" class="text-2xl sm:text-3xl font-extrabold tabular-nums">R$ 0,00</div>
+            <div id="rep-total-clients" class="text-xs sm:text-sm font-semibold text-royal-100 mt-0.5 tabular-nums">0</div>
+          </div>
+        </div>
+
+        <!-- Botão Copiar Resumo -->
+        <button
+          id="btn-copy-summary"
+          type="button"
+          class="w-full py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-bold text-sm sm:text-base shadow-sm transition flex items-center justify-center gap-2"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+          </svg>
+          Copiar resumo (WhatsApp)
+        </button>
+
+        <!-- Pendentes -->
+        <section id="rep-pending-section" class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between">
+            <div class="flex items-center gap-2 font-bold text-slate-800 text-sm">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-amber-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span>A pagar</span>
+            </div>
+            <span id="rep-pending-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 tabular-nums">0</span>
+          </div>
+          <div id="rep-pending-list" class="divide-y divide-slate-100"></div>
+          <div id="rep-pending-empty" class="hidden py-8 text-center text-emerald-600">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- BOTÃO FLUTUANTE (FAB) DA CALCULADORA NO MOBILE (< lg) -->
+    <button
+      id="btn-mobile-calc-fab"
+      type="button"
+      title="Calculadora de Troco"
+      aria-label="Abrir Calculadora de Troco"
+      class="lg:hidden fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-royal-700 hover:bg-royal-600 active:scale-95 text-white shadow-xl shadow-royal-900/30 flex items-center justify-center transition"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <rect x="4" y="2" width="16" height="20" rx="3" />
+        <line x1="8" y1="6" x2="16" y2="6" />
+        <line x1="8" y1="11" x2="8.01" y2="11" stroke-width="2.5" stroke-linecap="round" />
+        <line x1="12" y1="11" x2="12.01" y2="11" stroke-width="2.5" stroke-linecap="round" />
+        <line x1="16" y1="11" x2="16.01" y2="11" stroke-width="2.5" stroke-linecap="round" />
+        <line x1="8" y1="15" x2="8.01" y2="15" stroke-width="2.5" stroke-linecap="round" />
+        <line x1="12" y1="15" x2="12.01" y2="15" stroke-width="2.5" stroke-linecap="round" />
+        <line x1="16" y1="15" x2="16.01" y2="15" stroke-width="2.5" stroke-linecap="round" />
+        <line x1="8" y1="19" x2="12" y2="19" stroke-width="2.5" stroke-linecap="round" />
+        <line x1="16" y1="19" x2="16.01" y2="19" stroke-width="2.5" stroke-linecap="round" />
+      </svg>
+      <span id="fab-active-dot" class="hidden absolute -top-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-emerald-400 border-2 border-white"></span>
+    </button>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: COMEÇAR NOVO DIA                                             -->
+  <!-- ===================================================================== -->
+  <div id="modal-new-day" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/45 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-sm p-6 animate-modal">
+      <div class="flex items-center justify-between mb-5">
+        <h3 class="text-lg font-extrabold text-slate-900">Novo dia</h3>
+        <button id="btn-close-new-day" type="button" aria-label="Fechar" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold flex items-center justify-center transition">×</button>
+      </div>
+
+      <form id="form-new-day" class="space-y-4">
+        <div>
+          <label for="input-day-name" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Dia</label>
+          <input
+            id="input-day-name"
+            type="text"
+            required
+            class="w-full h-11 px-4 rounded-2xl border border-slate-200 bg-slate-50 text-base text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-royal-500"
+          />
+        </div>
+
+        <div>
+          <label for="input-day-price" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Salgado (R$)</label>
+          <input
+            id="input-day-price"
+            type="text"
+            inputmode="decimal"
+            required
+            value="5,00"
+            class="w-full h-11 px-4 rounded-2xl border border-slate-200 bg-slate-50 text-lg font-extrabold text-royal-900 tabular-nums focus:bg-white focus:outline-none focus:ring-2 focus:ring-royal-500"
+          />
+        </div>
+
+        <button
+          type="submit"
+          class="w-full py-3 rounded-2xl bg-royal-700 hover:bg-royal-800 active:scale-[0.98] text-white font-bold text-sm shadow-md shadow-royal-700/20 transition"
+        >
+          Criar
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: CALCULADORA MOBILE                                           -->
+  <!-- ===================================================================== -->
+  <div id="modal-mobile-calc" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-3 sm:p-4 bg-slate-900/50 backdrop-blur-sm">
+    <div class="w-full max-w-[320px] animate-modal">
+      <div class="flex justify-end mb-2">
+        <button
+          id="btn-close-mobile-calc"
+          type="button"
+          aria-label="Fechar calculadora"
+          class="w-9 h-9 rounded-full bg-white/90 hover:bg-white text-slate-700 shadow-md flex items-center justify-center text-lg font-bold transition"
+        >×</button>
+      </div>
+      <div id="calc-mobile-slot"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: CONFIRMAÇÃO                                                  -->
+  <!-- ===================================================================== -->
+  <div id="modal-confirm" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/45 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-xs p-5 animate-modal">
+      <h3 id="confirm-title" class="text-base font-extrabold text-slate-900">Excluir</h3>
+      <p id="confirm-message" class="text-sm text-slate-500 mt-1.5"></p>
+      <div class="mt-5 flex items-center gap-2.5">
+        <button id="btn-confirm-cancel" type="button" class="flex-1 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition">Cancelar</button>
+        <button id="btn-confirm-ok" type="button" class="flex-1 py-2.5 rounded-2xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs transition">Excluir</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TOAST DISCRETO                                                        -->
+  <!-- ===================================================================== -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-full bg-slate-900 text-white text-xs font-bold shadow-xl flex items-center gap-2 whitespace-nowrap">
+    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+    <span id="toast-message"></span>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- LÓGICA JAVASCRIPT                                                     -->
+  <!-- ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'caixa_de_cantina_v1';
+
+      let days = [];
+      let currentDayId = null;
+      let currentFilter = 'all';
+      let currentSearch = '';
+      let newOrderPaid = false;
+      let draftTouched = false;
+      let confirmCallback = null;
+      let toastTimer = null;
+
+      // Estado simplificado da Calculadora (sempre sincronizada)
+      const calcState = {
+        receivingOrderId: null, // null = sincronizada com Novo Pedido | string = cliente selecionado na lista
+        receivedInput: ''
+      };
+
+      // ===================================================================
+      // 1. PERSISTÊNCIA (LOCALSTORAGE)
+      // ===================================================================
+
+      function loadDays() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          const parsed = raw ? JSON.parse(raw) : [];
+          days = Array.isArray(parsed) ? parsed : [];
+        } catch (err) {
+          console.error('Erro ao carregar dados:', err);
+          days = [];
+        }
+      }
+
+      function saveDays() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(days));
+        } catch (err) {
+          console.error('Erro ao salvar dados:', err);
+        }
+      }
+
+      function getCurrentDay() {
+        return days.find(d => d.id === currentDayId) || null;
+      }
+
+      // ===================================================================
+      // 2. UTILITÁRIOS DE FORMATAÇÃO E SEGURANÇA
+      // ===================================================================
+
+      function formatBRL(value) {
+        const num = Number(value) || 0;
+        return num.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+      }
+
+      function formatPriceInput(value) {
+        const num = Number(value) || 0;
+        return num.toFixed(2).replace('.', ',');
+      }
+
+      function parsePrice(str) {
+        if (typeof str === 'number') return str;
+        if (!str) return NaN;
+        const cleaned = String(str)
+          .replace(/[^\d,.-]/g, '')
+          .replace(/\./g, '')
+          .replace(',', '.');
+        const num = parseFloat(cleaned);
+        return isNaN(num) || num < 0 ? NaN : num;
+      }
+
+      function escapeHTML(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function getTodayFormatted() {
+        const now = new Date();
+        const dd = String(now.getDate()).padStart(2, '0');
+        const mm = String(now.getMonth() + 1).padStart(2, '0');
+        const yyyy = now.getFullYear();
+        return `Cantina - ${dd}/${mm}/${yyyy}`;
+      }
+
+      function showToast(message) {
+        const toastEl = document.getElementById('toast');
+        const msgEl = document.getElementById('toast-message');
+        if (!toastEl || !msgEl) return;
+
+        msgEl.textContent = message;
+        toastEl.classList.remove('hidden');
+
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.add('hidden');
+        }, 2400);
+      }
+
+      // ===================================================================
+      // 3. TELA HOME
+      // ===================================================================
+
+      function renderHome() {
+        const gridEl = document.getElementById('home-days-grid');
+        const emptyEl = document.getElementById('home-empty-state');
+        const countEl = document.getElementById('home-days-count');
+
+        countEl.textContent = days.length;
+
+        if (days.length === 0) {
+          gridEl.innerHTML = '';
+          emptyEl.classList.remove('hidden');
+          return;
+        }
+
+        emptyEl.classList.add('hidden');
+        const orderedDays = [...days].reverse();
+
+        gridEl.innerHTML = orderedDays.map(day => {
+          const price = Number(day.valorSalgado) || 0;
+          const orders = Array.isArray(day.pedidos) ? day.pedidos : [];
+          const totalSalgados = orders.reduce((sum, o) => sum + (Number(o.quantidade) || 0), 0);
+          const totalValue = totalSalgados * price;
+          const paidCount = orders.filter(o => o.pago).length;
+          const pendingCount = orders.length - paidCount;
+
+          return `
+            <div data-open-day="${day.id}" class="group cursor-pointer bg-white rounded-3xl border border-slate-200 hover:border-royal-300 shadow-sm hover:shadow-md p-5 transition flex flex-col justify-between gap-4">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <h3 class="font-extrabold text-slate-900 text-base truncate group-hover:text-royal-700 transition">${escapeHTML(day.nome)}</h3>
+                  <p class="text-xs font-semibold text-slate-400 mt-0.5 tabular-nums">${formatBRL(price)}/un • ${totalSalgados} un</p>
+                </div>
+                <button
+                  type="button"
+                  data-delete-day="${day.id}"
+                  title="Excluir dia"
+                  aria-label="Excluir dia"
+                  class="w-8 h-8 rounded-xl text-slate-300 hover:text-red-600 hover:bg-red-50 flex items-center justify-center transition shrink-0"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                  </svg>
+                </button>
+              </div>
+
+              <div class="flex items-center justify-between pt-3 border-t border-slate-100">
+                <div class="flex items-center gap-1.5 text-xs font-bold tabular-nums">
+                  <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 flex items-center gap-1" title="Pagos">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                    ${paidCount}
+                  </span>
+                  <span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 flex items-center gap-1" title="A pagar">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                    ${pendingCount}
+                  </span>
+                </div>
+                <span class="font-extrabold text-royal-800 text-base tabular-nums">${formatBRL(totalValue)}</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // ===================================================================
+      // 4. NAVEGAÇÃO ENTRE TELAS E ABAS
+      // ===================================================================
+
+      function openHomeView() {
+        closeMobileCalcModal();
+        currentDayId = null;
+        calcState.receivingOrderId = null;
+        calcState.receivedInput = '';
+        document.getElementById('view-day').classList.add('hidden');
+        document.getElementById('view-home').classList.remove('hidden');
+        renderHome();
+      }
+
+      function openDayView(dayId) {
+        const day = days.find(d => d.id === dayId);
+        if (!day) return;
+
+        currentDayId = dayId;
+        currentFilter = 'all';
+        currentSearch = '';
+        document.getElementById('input-search-orders').value = '';
+        document.getElementById('day-title-display').textContent = day.nome;
+        document.getElementById('header-salgado-price').value = formatPriceInput(day.valorSalgado);
+
+        calcState.receivingOrderId = null;
+        calcState.receivedInput = '';
+
+        document.getElementById('view-home').classList.add('hidden');
+        document.getElementById('view-day').classList.remove('hidden');
+
+        resetNewOrderForm();
+        switchDayTab('orders');
+        renderDayContent();
+      }
+
+      function switchDayTab(tab) {
+        const panelOrders = document.getElementById('panel-orders');
+        const panelReport = document.getElementById('panel-report');
+        const btnOrders = document.getElementById('tab-btn-orders');
+        const btnReport = document.getElementById('tab-btn-report');
+
+        const activeClass = 'px-3 sm:px-4 py-1.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 transition bg-white text-royal-700 shadow-sm';
+        const inactiveClass = 'px-3 sm:px-4 py-1.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 transition text-slate-500 hover:text-slate-900';
+
+        if (tab === 'report') {
+          panelOrders.classList.add('hidden');
+          panelReport.classList.remove('hidden');
+          btnOrders.className = inactiveClass;
+          btnReport.className = activeClass;
+          renderReport();
+        } else {
+          panelReport.classList.add('hidden');
+          panelOrders.classList.remove('hidden');
+          btnOrders.className = activeClass;
+          btnReport.className = inactiveClass;
+        }
+      }
+
+      // ===================================================================
+      // 5. FORMULÁRIO DE NOVO PEDIDO
+      // ===================================================================
+
+      function setNewOrderStatus(paid) {
+        newOrderPaid = Boolean(paid);
+        const btnPending = document.getElementById('toggle-status-pending');
+        const btnPaid = document.getElementById('toggle-status-paid');
+
+        if (newOrderPaid) {
+          btnPending.className = 'flex-1 sm:flex-none px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1.5';
+          btnPaid.className = 'flex-1 sm:flex-none px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-emerald-600 text-white shadow-sm flex items-center justify-center gap-1.5';
+        } else {
+          btnPending.className = 'flex-1 sm:flex-none px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-amber-500 text-white shadow-sm flex items-center justify-center gap-1.5';
+          btnPaid.className = 'flex-1 sm:flex-none px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1.5';
+        }
+      }
+
+      function getNewOrderTotal() {
+        const day = getCurrentDay();
+        const price = day ? (Number(day.valorSalgado) || 0) : 0;
+        const qty = Math.max(1, parseInt(document.getElementById('input-order-qty').value, 10) || 1);
+        return qty * price;
+      }
+
+      function updateNewOrderPreview() {
+        document.getElementById('new-order-total-preview').textContent = formatBRL(getNewOrderTotal());
+        renderCalc();
+      }
+
+      function resetNewOrderForm() {
+        document.getElementById('input-client-name').value = '';
+        document.getElementById('input-order-qty').value = '1';
+        draftTouched = false;
+        setNewOrderStatus(false);
+        updateNewOrderPreview();
+      }
+
+      function markDraftActive() {
+        draftTouched = true;
+        if (calcState.receivingOrderId !== null) {
+          calcState.receivingOrderId = null;
+          calcState.receivedInput = '';
+          renderOrdersList();
+        }
+        updateNewOrderPreview();
+      }
+
+      // ===================================================================
+      // 6. CALCULADORA DE TROCO MINIMALISTA (SINCRONIZADA)
+      // ===================================================================
+
+      function isCalcIdle() {
+        const nameFilled = document.getElementById('input-client-name').value.trim() !== '';
+        const hasReceived = calcState.receivedInput.trim() !== '';
+        return calcState.receivingOrderId === null && !nameFilled && !draftTouched && !hasReceived;
+      }
+
+      function getCalcTotal() {
+        if (calcState.receivingOrderId) {
+          const day = getCurrentDay();
+          const order = day && day.pedidos.find(o => o.id === calcState.receivingOrderId);
+          if (order) return (Number(order.quantidade) || 0) * (Number(day.valorSalgado) || 0);
+        }
+        return getNewOrderTotal();
+      }
+
+      function getCalcReceived() {
+        const val = parsePrice(calcState.receivedInput);
+        return isNaN(val) ? 0 : val;
+      }
+
+      function resetCalc() {
+        calcState.receivingOrderId = null;
+        calcState.receivedInput = '';
+        renderOrdersList();
+        renderCalc();
+      }
+
+      function renderCalc() {
+        const widget = document.getElementById('apple-calc-widget');
+        const total = getCalcTotal();
+        const received = getCalcReceived();
+        const hasReceived = calcState.receivedInput.trim() !== '' && received > 0;
+
+        // Estado translúcido (repouso) vs ativo
+        const isMobileModalOpen = !document.getElementById('modal-mobile-calc').classList.contains('hidden');
+        if (isCalcIdle() && !isMobileModalOpen) {
+          widget.classList.remove('opacity-100');
+          widget.classList.add('opacity-35', 'hover:opacity-75');
+        } else {
+          widget.classList.remove('opacity-35', 'hover:opacity-75');
+          widget.classList.add('opacity-100');
+        }
+
+        // Barra de cliente específico
+        const clientBar = document.getElementById('calc-client-bar');
+        const confirmWrap = document.getElementById('calc-confirm-wrap');
+        let selectedOrder = null;
+
+        if (calcState.receivingOrderId) {
+          const day = getCurrentDay();
+          selectedOrder = day && day.pedidos.find(o => o.id === calcState.receivingOrderId);
+          if (selectedOrder) {
+            document.getElementById('calc-client-name').textContent = selectedOrder.cliente;
+            clientBar.classList.remove('hidden');
+          } else {
+            calcState.receivingOrderId = null;
+            clientBar.classList.add('hidden');
+          }
+        } else {
+          clientBar.classList.add('hidden');
+        }
+
+        // Visor
+        document.getElementById('calc-display-total').textContent = formatBRL(total);
+        document.getElementById('calc-display-received').textContent =
+          calcState.receivedInput.endsWith(',')
+            ? `R$ ${calcState.receivedInput}`
+            : formatBRL(received);
+
+        // Área de Troco (REGRA ESSENCIAL: só aparece quando recebido > 0)
+        const changeBox = document.getElementById('calc-change-box');
+        const changePill = document.getElementById('calc-change-pill');
+        const changeIcon = document.getElementById('calc-change-icon');
+        const changeValue = document.getElementById('calc-change-value');
+        const fabDot = document.getElementById('fab-active-dot');
+
+        if (!hasReceived) {
+          changeBox.classList.add('hidden');
+          confirmWrap.classList.add('hidden');
+          fabDot.classList.add('hidden');
+          return;
+        }
+
+        changeBox.classList.remove('hidden');
+        fabDot.classList.remove('hidden');
+
+        const diff = received - total;
+
+        // Exibe botão de confirmar pagamento apenas se cliente selecionado estiver "A pagar" e recebido >= total
+        if (selectedOrder && !selectedOrder.pago && diff >= -0.001) {
+          confirmWrap.classList.remove('hidden');
+        } else {
+          confirmWrap.classList.add('hidden');
+        }
+
+        if (Math.abs(diff) <= 0.001) {
+          changePill.className = 'rounded-xl px-3 py-2 flex items-center justify-between gap-2 bg-emerald-50 text-emerald-700 border border-emerald-200';
+          changeIcon.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>`;
+          changeValue.textContent = formatBRL(0);
+        } else if (diff > 0) {
+          changePill.className = 'rounded-xl px-3 py-2 flex items-center justify-between gap-2 bg-emerald-500 text-white shadow-sm';
+          changeIcon.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 opacity-90" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" /></svg>`;
+          changeValue.textContent = formatBRL(diff);
+        } else {
+          changePill.className = 'rounded-xl px-3 py-2 flex items-center justify-between gap-2 bg-red-50 text-red-600 border border-red-200';
+          changeIcon.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>`;
+          changeValue.textContent = `- ${formatBRL(Math.abs(diff))}`;
+        }
+      }
+
+      function handleCalcDigit(digit) {
+        let current = calcState.receivedInput;
+        if (digit === ',') {
+          if (current.includes(',')) return;
+          current = current === '' ? '0,' : current + ',';
+        } else {
+          if (current.includes(',')) {
+            if (current.split(',')[1].length >= 2) return;
+          }
+          if (current === '0') current = digit;
+          else if (current.length < 9) current += digit;
+        }
+        calcState.receivedInput = current;
+        renderCalc();
+      }
+
+      function handleCalcBill(amount) {
+        const nextVal = getCalcReceived() + amount;
+        calcState.receivedInput = formatPriceInput(nextVal);
+        renderCalc();
+      }
+
+      function handleCalcAction(action) {
+        if (action === 'ac') {
+          calcState.receivedInput = '';
+        } else if (action === 'backspace') {
+          calcState.receivedInput = calcState.receivedInput.slice(0, -1);
+        } else if (action === 'exact') {
+          calcState.receivedInput = formatPriceInput(getCalcTotal());
+        }
+        renderCalc();
+      }
+
+      // ===================================================================
+      // 7. MONTAGEM DESKTOP vs MOBILE MODAL
+      // ===================================================================
+
+      function mountCalcInDesktop() {
+        const widget = document.getElementById('apple-calc-widget');
+        const desktopSlot = document.getElementById('calc-desktop-slot');
+        if (widget && desktopSlot && widget.parentElement !== desktopSlot) {
+          desktopSlot.appendChild(widget);
+        }
+      }
+
+      function openMobileCalcModal() {
+        const widget = document.getElementById('apple-calc-widget');
+        const mobileSlot = document.getElementById('calc-mobile-slot');
+        if (widget && mobileSlot) mobileSlot.appendChild(widget);
+        document.getElementById('modal-mobile-calc').classList.remove('hidden');
+        renderCalc();
+      }
+
+      function closeMobileCalcModal() {
+        document.getElementById('modal-mobile-calc').classList.add('hidden');
+        mountCalcInDesktop();
+        renderCalc();
+      }
+
+      function openReceiveInCalc(orderId) {
+        if (calcState.receivingOrderId === orderId) {
+          resetCalc();
+          return;
+        }
+        calcState.receivingOrderId = orderId;
+        calcState.receivedInput = '';
+        renderOrdersList();
+        renderCalc();
+
+        if (window.innerWidth < 1024) {
+          openMobileCalcModal();
+        } else {
+          if (!document.getElementById('panel-report').classList.contains('hidden')) {
+            switchDayTab('orders');
+          }
+          const widget = document.getElementById('apple-calc-widget');
+          widget.classList.add('ring-4', 'ring-royal-400/50');
+          setTimeout(() => widget.classList.remove('ring-4', 'ring-royal-400/50'), 500);
+        }
+      }
+
+      // ===================================================================
+      // 8. LISTA DE PEDIDOS E RELATÓRIO
+      // ===================================================================
+
+      function renderDayContent() {
+        renderOrdersList();
+        renderReport();
+        updateNewOrderPreview();
+      }
+
+      function renderOrdersList() {
+        const day = getCurrentDay();
+        if (!day) return;
+
+        const price = Number(day.valorSalgado) || 0;
+        const allOrders = day.pedidos;
+        const paidCount = allOrders.filter(o => o.pago).length;
+        const pendingCount = allOrders.length - paidCount;
+
+        document.getElementById('count-all').textContent = allOrders.length;
+        document.getElementById('count-pending').textContent = pendingCount;
+        document.getElementById('count-paid').textContent = paidCount;
+
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+          const isActive = btn.dataset.filter === currentFilter;
+          btn.className = isActive
+            ? 'filter-btn px-3 py-1.5 rounded-full text-xs font-bold transition bg-royal-700 text-white shadow-sm flex items-center gap-1.5 whitespace-nowrap'
+            : 'filter-btn px-3 py-1.5 rounded-full text-xs font-bold transition bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 flex items-center gap-1.5 whitespace-nowrap';
+        });
+
+        const searchLower = currentSearch.trim().toLowerCase();
+        const filtered = [...allOrders].reverse().filter(order => {
+          if (currentFilter === 'paid' && !order.pago) return false;
+          if (currentFilter === 'pending' && order.pago) return false;
+          if (searchLower && !order.cliente.toLowerCase().includes(searchLower)) return false;
+          return true;
+        });
+
+        const listEl = document.getElementById('orders-list');
+        const emptyEl = document.getElementById('orders-empty-state');
+
+        if (filtered.length === 0) {
+          listEl.innerHTML = '';
+          emptyEl.classList.remove('hidden');
+          return;
+        }
+
+        emptyEl.classList.add('hidden');
+        listEl.innerHTML = filtered.map(order => {
+          const qty = Number(order.quantidade) || 1;
+          const total = qty * price;
+          const isSelected = calcState.receivingOrderId === order.id;
+
+          const statusBtn = order.pago
+            ? `<button type="button" data-toggle-paid="${order.id}" title="Pago" aria-label="Marcar como a pagar" class="w-9 h-9 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-700 flex items-center justify-center transition">
+                 <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+               </button>`
+            : `<button type="button" data-toggle-paid="${order.id}" title="A pagar" aria-label="Marcar como pago" class="w-9 h-9 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-700 flex items-center justify-center transition">
+                 <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+               </button>`;
+
+          const calcBtn = !order.pago
+            ? `<button type="button" data-open-receive="${order.id}" title="Calcular troco / Receber" aria-label="Calcular troco" class="w-9 h-9 rounded-xl bg-royal-50 hover:bg-royal-100 text-royal-700 flex items-center justify-center transition">
+                 <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="3" /><line x1="8" y1="6" x2="16" y2="6" /><line x1="8" y1="12" x2="8.01" y2="12" stroke-width="2.5" stroke-linecap="round" /><line x1="12" y1="12" x2="12.01" y2="12" stroke-width="2.5" stroke-linecap="round" /><line x1="16" y1="12" x2="16.01" y2="12" stroke-width="2.5" stroke-linecap="round" /><line x1="8" y1="16" x2="12" y2="16" stroke-width="2.5" stroke-linecap="round" /><line x1="16" y1="16" x2="16.01" y2="16" stroke-width="2.5" stroke-linecap="round" /></svg>
+               </button>`
+            : '';
+
+          return `
+            <div data-select-order="${order.id}" class="cursor-pointer px-4 py-3 transition flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 ${isSelected ? 'bg-royal-50/80 ring-1 ring-inset ring-royal-300' : 'hover:bg-slate-50/70'}">
+              <!-- Nome -->
+              <div class="min-w-0 flex-1">
+                <span class="font-bold text-slate-900 text-sm sm:text-base truncate block">${escapeHTML(order.cliente)}</span>
+              </div>
+
+              <!-- Quantidade -->
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" data-dec-qty="${order.id}" aria-label="Diminuir" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 font-bold flex items-center justify-center transition">−</button>
+                <span class="w-7 text-center font-extrabold text-slate-900 text-sm tabular-nums">${qty}</span>
+                <button type="button" data-inc-qty="${order.id}" aria-label="Aumentar" class="w-8 h-8 rounded-xl bg-royal-100 hover:bg-royal-200 active:scale-95 text-royal-700 font-bold flex items-center justify-center transition">+</button>
+              </div>
+
+              <!-- Total -->
+              <div class="w-20 text-right font-extrabold text-slate-900 text-sm tabular-nums shrink-0">
+                ${formatBRL(total)}
+              </div>
+
+              <!-- Ações com ícones -->
+              <div class="flex items-center gap-1.5 shrink-0">
+                ${statusBtn}
+                ${calcBtn}
+                <button type="button" data-delete-order="${order.id}" title="Excluir" aria-label="Excluir pedido" class="w-8 h-8 rounded-xl text-slate-300 hover:text-red-600 hover:bg-red-50 flex items-center justify-center transition">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderReport() {
+        const day = getCurrentDay();
+        if (!day) return;
+
+        const price = Number(day.valorSalgado) || 0;
+        const paidOrders = day.pedidos.filter(o => o.pago);
+        const pendingOrders = day.pedidos.filter(o => !o.pago);
+
+        const paidSalgados = paidOrders.reduce((s, o) => s + (Number(o.quantidade) || 0), 0);
+        const pendingSalgados = pendingOrders.reduce((s, o) => s + (Number(o.quantidade) || 0), 0);
+        const totalSalgados = paidSalgados + pendingSalgados;
+
+        document.getElementById('rep-paid-count').textContent = paidOrders.length;
+        document.getElementById('rep-paid-value').textContent = formatBRL(paidSalgados * price);
+        document.getElementById('rep-pending-count').textContent = pendingOrders.length;
+        document.getElementById('rep-pending-value').textContent = formatBRL(pendingSalgados * price);
+        document.getElementById('rep-total-salgados').textContent = totalSalgados;
+        document.getElementById('rep-unit-price').textContent = `${formatBRL(price)}/un`;
+        document.getElementById('rep-total-value').textContent = formatBRL(totalSalgados * price);
+        document.getElementById('rep-total-clients').textContent = `${day.pedidos.length} pedidos`;
+        document.getElementById('rep-pending-badge').textContent = pendingOrders.length;
+
+        const listEl = document.getElementById('rep-pending-list');
+        const emptyEl = document.getElementById('rep-pending-empty');
+
+        if (pendingOrders.length === 0) {
+          listEl.innerHTML = '';
+          emptyEl.classList.remove('hidden');
+          return;
+        }
+
+        emptyEl.classList.add('hidden');
+        listEl.innerHTML = pendingOrders.map(order => {
+          const total = (Number(order.quantidade) || 0) * price;
+          return `
+            <div class="px-5 py-3 flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <p class="font-bold text-slate-900 text-sm truncate">${escapeHTML(order.cliente)}</p>
+                <p class="text-xs text-slate-500 tabular-nums">${order.quantidade}x • <strong class="text-amber-700">${formatBRL(total)}</strong></p>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" data-open-receive="${order.id}" title="Calcular troco" class="w-9 h-9 rounded-xl bg-royal-50 hover:bg-royal-100 text-royal-700 flex items-center justify-center transition">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="3" /><line x1="8" y1="6" x2="16" y2="6" /><line x1="8" y1="12" x2="8.01" y2="12" stroke-width="2.5" stroke-linecap="round" /><line x1="12" y1="12" x2="12.01" y2="12" stroke-width="2.5" stroke-linecap="round" /><line x1="16" y1="12" x2="16.01" y2="12" stroke-width="2.5" stroke-linecap="round" /><line x1="8" y1="16" x2="12" y2="16" stroke-width="2.5" stroke-linecap="round" /><line x1="16" y1="16" x2="16.01" y2="16" stroke-width="2.5" stroke-linecap="round" /></svg>
+                </button>
+                <button type="button" data-quick-pay="${order.id}" title="Marcar como pago" class="w-9 h-9 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white flex items-center justify-center transition">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function copyDaySummary() {
+        const day = getCurrentDay();
+        if (!day) return;
+
+        const price = Number(day.valorSalgado) || 0;
+        const paidOrders = day.pedidos.filter(o => o.pago);
+        const pendingOrders = day.pedidos.filter(o => !o.pago);
+        const paidSalgados = paidOrders.reduce((s, o) => s + (Number(o.quantidade) || 0), 0);
+        const pendingSalgados = pendingOrders.reduce((s, o) => s + (Number(o.quantidade) || 0), 0);
+        const totalSalgados = paidSalgados + pendingSalgados;
+
+        let text = `📊 *${day.nome}*\n`;
+        text += `🥟 Salgado: ${formatBRL(price)} | Vendidos: ${totalSalgados}\n`;
+        text += `💰 *Total:* ${formatBRL(totalSalgados * price)}\n\n`;
+        text += `✅ *Pagos:* ${paidOrders.length} (${formatBRL(paidSalgados * price)})\n`;
+        text += `⏳ *A pagar:* ${pendingOrders.length} (${formatBRL(pendingSalgados * price)})\n`;
+
+        if (pendingOrders.length > 0) {
+          text += `\n📝 *Pendentes:*\n`;
+          pendingOrders.forEach(o => {
+            text += `• ${o.cliente} (${o.quantidade}x) - ${formatBRL(o.quantidade * price)}\n`;
+          });
+        }
+
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          document.execCommand('copy');
+          showToast('Copiado!');
+        } catch (err) {
+          showToast('Erro ao copiar');
+        }
+        document.body.removeChild(textarea);
+      }
+
+      // ===================================================================
+      // 9. MODAIS
+      // ===================================================================
+
+      function openNewDayModal() {
+        document.getElementById('input-day-name').value = getTodayFormatted();
+        document.getElementById('input-day-price').value = '5,00';
+        document.getElementById('modal-new-day').classList.remove('hidden');
+        setTimeout(() => document.getElementById('input-day-price').focus(), 50);
+      }
+
+      function closeNewDayModal() {
+        document.getElementById('modal-new-day').classList.add('hidden');
+      }
+
+      function openConfirmModal(title, message, onConfirm) {
+        document.getElementById('confirm-title').textContent = title;
+        document.getElementById('confirm-message').textContent = message;
+        confirmCallback = onConfirm;
+        document.getElementById('modal-confirm').classList.remove('hidden');
+      }
+
+      function closeConfirmModal() {
+        document.getElementById('modal-confirm').classList.add('hidden');
+        confirmCallback = null;
+      }
+
+      // ===================================================================
+      // 10. EVENTOS
+      // ===================================================================
+
+      function bindEvents() {
+        // Home
+        document.getElementById('btn-start-day').addEventListener('click', openNewDayModal);
+        document.getElementById('btn-close-new-day').addEventListener('click', closeNewDayModal);
+        document.getElementById('modal-new-day').addEventListener('click', e => {
+          if (e.target.id === 'modal-new-day') closeNewDayModal();
+        });
+
+        document.getElementById('form-new-day').addEventListener('submit', e => {
+          e.preventDefault();
+          const name = document.getElementById('input-day-name').value.trim() || getTodayFormatted();
+          const price = parsePrice(document.getElementById('input-day-price').value);
+          const newDay = {
+            id: 'day_' + Date.now(),
+            nome: name,
+            valorSalgado: isNaN(price) ? 0 : price,
+            criadoEm: new Date().toISOString(),
+            pedidos: []
+          };
+          days.push(newDay);
+          saveDays();
+          closeNewDayModal();
+          openDayView(newDay.id);
+        });
+
+        document.getElementById('home-days-grid').addEventListener('click', e => {
+          const delBtn = e.target.closest('[data-delete-day]');
+          if (delBtn) {
+            e.stopPropagation();
+            const id = delBtn.dataset.deleteDay;
+            const day = days.find(d => d.id === id);
+            if (!day) return;
+            openConfirmModal('Excluir dia', `Remover "${day.nome}"?`, () => {
+              days = days.filter(d => d.id !== id);
+              saveDays();
+              renderHome();
+            });
+            return;
+          }
+          const card = e.target.closest('[data-open-day]');
+          if (card) openDayView(card.dataset.openDay);
+        });
+
+        // Cabeçalho do Dia
+        document.getElementById('btn-back-home').addEventListener('click', openHomeView);
+        document.getElementById('tab-btn-orders').addEventListener('click', () => switchDayTab('orders'));
+        document.getElementById('tab-btn-report').addEventListener('click', () => switchDayTab('report'));
+
+        document.getElementById('header-salgado-price').addEventListener('input', e => {
+          const day = getCurrentDay();
+          if (!day) return;
+          const val = parsePrice(e.target.value);
+          if (!isNaN(val)) {
+            day.valorSalgado = val;
+            saveDays();
+            renderDayContent();
+          }
+        });
+
+        document.getElementById('header-salgado-price').addEventListener('blur', e => {
+          const day = getCurrentDay();
+          if (day) e.target.value = formatPriceInput(day.valorSalgado);
+        });
+
+        // Novo Pedido
+        document.getElementById('input-client-name').addEventListener('input', e => {
+          if (e.target.value.trim() !== '') {
+            markDraftActive();
+          } else {
+            renderCalc();
+          }
+        });
+
+        document.getElementById('btn-qty-minus').addEventListener('click', () => {
+          const input = document.getElementById('input-order-qty');
+          input.value = Math.max(1, (parseInt(input.value, 10) || 1) - 1);
+          markDraftActive();
+        });
+
+        document.getElementById('btn-qty-plus').addEventListener('click', () => {
+          const input = document.getElementById('input-order-qty');
+          input.value = (parseInt(input.value, 10) || 0) + 1;
+          markDraftActive();
+        });
+
+        document.getElementById('input-order-qty').addEventListener('input', markDraftActive);
+
+        document.querySelectorAll('.quick-qty-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.getElementById('input-order-qty').value = btn.dataset.quickQty;
+            markDraftActive();
+          });
+        });
+
+        document.getElementById('toggle-status-pending').addEventListener('click', () => setNewOrderStatus(false));
+        document.getElementById('toggle-status-paid').addEventListener('click', () => setNewOrderStatus(true));
+
+        document.getElementById('form-add-order').addEventListener('submit', e => {
+          e.preventDefault();
+          const day = getCurrentDay();
+          if (!day) return;
+
+          const clientInput = document.getElementById('input-client-name');
+          const qtyInput = document.getElementById('input-order-qty');
+          const clientName = clientInput.value.trim();
+          const qty = Math.max(1, parseInt(qtyInput.value, 10) || 1);
+
+          if (!clientName) {
+            clientInput.focus();
+            return;
+          }
+
+          day.pedidos.push({
+            id: 'ped_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+            cliente: clientName,
+            quantidade: qty,
+            pago: newOrderPaid,
+            criadoEm: new Date().toISOString()
+          });
+
+          saveDays();
+          calcState.receivingOrderId = null;
+          calcState.receivedInput = '';
+          resetNewOrderForm();
+          renderDayContent();
+          clientInput.focus();
+        });
+
+        // Filtros e Busca
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            currentFilter = btn.dataset.filter;
+            renderOrdersList();
+          });
+        });
+
+        document.getElementById('input-search-orders').addEventListener('input', e => {
+          currentSearch = e.target.value;
+          renderOrdersList();
+        });
+
+        // Lista de Pedidos
+        document.getElementById('orders-list').addEventListener('click', e => {
+          const day = getCurrentDay();
+          if (!day) return;
+
+          const incBtn = e.target.closest('[data-inc-qty]');
+          if (incBtn) {
+            e.stopPropagation();
+            const order = day.pedidos.find(o => o.id === incBtn.dataset.incQty);
+            if (order) { order.quantidade = (Number(order.quantidade) || 1) + 1; saveDays(); renderDayContent(); }
+            return;
+          }
+
+          const decBtn = e.target.closest('[data-dec-qty]');
+          if (decBtn) {
+            e.stopPropagation();
+            const order = day.pedidos.find(o => o.id === decBtn.dataset.decQty);
+            if (order && order.quantidade > 1) { order.quantidade -= 1; saveDays(); renderDayContent(); }
+            return;
+          }
+
+          const toggleBtn = e.target.closest('[data-toggle-paid]');
+          if (toggleBtn) {
+            e.stopPropagation();
+            const order = day.pedidos.find(o => o.id === toggleBtn.dataset.togglePaid);
+            if (order) { order.pago = !order.pago; saveDays(); renderDayContent(); }
+            return;
+          }
+
+          const receiveBtn = e.target.closest('[data-open-receive]');
+          if (receiveBtn) {
+            e.stopPropagation();
+            openReceiveInCalc(receiveBtn.dataset.openReceive);
+            return;
+          }
+
+          const delBtn = e.target.closest('[data-delete-order]');
+          if (delBtn) {
+            e.stopPropagation();
+            const id = delBtn.dataset.deleteOrder;
+            const order = day.pedidos.find(o => o.id === id);
+            if (!order) return;
+            openConfirmModal('Excluir pedido', `Remover "${order.cliente}"?`, () => {
+              day.pedidos = day.pedidos.filter(o => o.id !== id);
+              if (calcState.receivingOrderId === id) resetCalc();
+              saveDays();
+              renderDayContent();
+            });
+            return;
+          }
+
+          const row = e.target.closest('[data-select-order]');
+          if (row) {
+            openReceiveInCalc(row.dataset.selectOrder);
+          }
+        });
+
+        // Relatório
+        document.getElementById('btn-copy-summary').addEventListener('click', copyDaySummary);
+
+        document.getElementById('rep-pending-list').addEventListener('click', e => {
+          const day = getCurrentDay();
+          if (!day) return;
+
+          const receiveBtn = e.target.closest('[data-open-receive]');
+          if (receiveBtn) { openReceiveInCalc(receiveBtn.dataset.openReceive); return; }
+
+          const payBtn = e.target.closest('[data-quick-pay]');
+          if (payBtn) {
+            const order = day.pedidos.find(o => o.id === payBtn.dataset.quickPay);
+            if (order) { order.pago = true; saveDays(); renderDayContent(); }
+          }
+        });
+
+        // Calculadora
+        document.getElementById('btn-calc-reset-context').addEventListener('click', resetCalc);
+
+        document.getElementById('apple-calc-widget').addEventListener('click', e => {
+          const digitBtn = e.target.closest('[data-calc-digit]');
+          if (digitBtn) { handleCalcDigit(digitBtn.dataset.calcDigit); return; }
+          const billBtn = e.target.closest('[data-calc-bill]');
+          if (billBtn) { handleCalcBill(parseFloat(billBtn.dataset.calcBill)); return; }
+          const actionBtn = e.target.closest('[data-calc-action]');
+          if (actionBtn) { handleCalcAction(actionBtn.dataset.calcAction); }
+        });
+
+        document.getElementById('btn-calc-confirm-pay').addEventListener('click', () => {
+          if (!calcState.receivingOrderId) return;
+          const day = getCurrentDay();
+          const order = day && day.pedidos.find(o => o.id === calcState.receivingOrderId);
+          if (order) {
+            order.pago = true;
+            saveDays();
+            resetCalc();
+            closeMobileCalcModal();
+            renderDayContent();
+            showToast('Pago!');
+          }
+        });
+
+        // Mobile FAB & Modal
+        document.getElementById('btn-mobile-calc-fab').addEventListener('click', openMobileCalcModal);
+        document.getElementById('btn-close-mobile-calc').addEventListener('click', closeMobileCalcModal);
+        document.getElementById('modal-mobile-calc').addEventListener('click', e => {
+          if (e.target.id === 'modal-mobile-calc') closeMobileCalcModal();
+        });
+
+        window.addEventListener('resize', () => {
+          if (window.innerWidth >= 1024 && !document.getElementById('modal-mobile-calc').classList.contains('hidden')) {
+            closeMobileCalcModal();
+          }
+        });
+
+        // Modal Confirmação
+        document.getElementById('btn-confirm-cancel').addEventListener('click', closeConfirmModal);
+        document.getElementById('btn-confirm-ok').addEventListener('click', () => {
+          if (typeof confirmCallback === 'function') confirmCallback();
+          closeConfirmModal();
+        });
+        document.getElementById('modal-confirm').addEventListener('click', e => {
+          if (e.target.id === 'modal-confirm') closeConfirmModal();
+        });
+      }
+
+      loadDays();
+      bindEvents();
+      renderHome();
+    })();
+  </script>
+</body>
+</html>
