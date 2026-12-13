@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Caixa de Cantina</title>
 
-  <!-- Metadados PWA (Instalar como App no iOS, Android e Desktop) -->
+  <!-- Metadados PWA (Instalar como App no iOS, Android e Desktop/Mac Dock) -->
   <meta name="theme-color" content="#1D4ED8" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Caixa de Cantina" />
-  <link id="pwa-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%231D4ED8'/%3E%3Cpath d='M112 224h288M176 304h16m64 0h16m-112 64h192a48 48 0 0048-48V192a48 48 0 00-48-48H160a48 48 0 00-48 48v128a48 48 0 0048 48z' fill='none' stroke='%23ffffff' stroke-width='32' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
-  <link id="pwa-apple-icon" rel="apple-touch-icon" href="" />
+  <link id="pwa-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%231D4ED8'/%3E%3Crect x='110' y='218' width='20' height='84' fill='%230A2463'/%3E%3Crect x='382' y='218' width='20' height='84' fill='%230A2463'/%3E%3Cpath d='M114 114H170.8L146.8 202A36.4 36.4 0 0 1 74 202Z' fill='%23FFFFFF'/%3E%3Cpath d='M170.8 114H227.6L219.6 202A36.4 36.4 0 0 1 146.8 202Z' fill='%230A2463'/%3E%3Cpath d='M227.6 114H284.4L292.4 202A36.4 36.4 0 0 1 219.6 202Z' fill='%23FFFFFF'/%3E%3Cpath d='M284.4 114H341.2L365.2 202A36.4 36.4 0 0 1 292.4 202Z' fill='%230A2463'/%3E%3Cpath d='M341.2 114H398L438 202A36.4 36.4 0 0 1 365.2 202Z' fill='%23FFFFFF'/%3E%3Crect x='74' y='288' width='364' height='26' rx='13' fill='%23FFFFFF'/%3E%3Crect x='96' y='304' width='320' height='98' rx='8' fill='%23FFFFFF'/%3E%3Crect x='74' y='394' width='364' height='20' rx='10' fill='%230A2463'/%3E%3Cpath d='M188 250C206 250 248 308 248 344C248 378 222 396 188 396C154 396 128 378 128 344C128 308 170 250 188 250Z' fill='%23FFFFFF' stroke='%230A2463' stroke-width='20' stroke-linejoin='round'/%3E%3Ctext x='330' y='374' text-anchor='middle' fill='%230A2463' font-family='Inter,Arial,sans-serif' font-size='84' font-weight='900' letter-spacing='-3'%3ER%24%3C/text%3E%3C/svg%3E" />
+  <link id="pwa-apple-icon" rel="apple-touch-icon" sizes="180x180" href="" />
   <link id="pwa-manifest" rel="manifest" href="" />
 
   <!-- Fonte Inter -->
@@ -103,9 +103,21 @@
     <header class="sticky top-0 z-20 bg-white/85 backdrop-blur-md border-b border-slate-200/80">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
         <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-royal-700 text-white flex items-center justify-center shadow-sm">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+          <div class="w-9 h-9 rounded-xl bg-royal-700 flex items-center justify-center shadow-sm overflow-hidden">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="w-9 h-9" aria-hidden="true">
+              <rect width="512" height="512" fill="#1D4ED8"/>
+              <rect x="110" y="218" width="20" height="84" fill="#0A2463"/>
+              <rect x="382" y="218" width="20" height="84" fill="#0A2463"/>
+              <path d="M114 114H170.8L146.8 202A36.4 36.4 0 0 1 74 202Z" fill="#FFFFFF"/>
+              <path d="M170.8 114H227.6L219.6 202A36.4 36.4 0 0 1 146.8 202Z" fill="#0A2463"/>
+              <path d="M227.6 114H284.4L292.4 202A36.4 36.4 0 0 1 219.6 202Z" fill="#FFFFFF"/>
+              <path d="M284.4 114H341.2L365.2 202A36.4 36.4 0 0 1 292.4 202Z" fill="#0A2463"/>
+              <path d="M341.2 114H398L438 202A36.4 36.4 0 0 1 365.2 202Z" fill="#FFFFFF"/>
+              <rect x="74" y="288" width="364" height="26" rx="13" fill="#FFFFFF"/>
+              <rect x="96" y="304" width="320" height="98" rx="8" fill="#FFFFFF"/>
+              <rect x="74" y="394" width="364" height="20" rx="10" fill="#0A2463"/>
+              <path d="M188 250C206 250 248 308 248 344C248 378 222 396 188 396C154 396 128 378 128 344C128 308 170 250 188 250Z" fill="#FFFFFF" stroke="#0A2463" stroke-width="20" stroke-linejoin="round"/>
+              <text x="330" y="374" text-anchor="middle" fill="#0A2463" font-family="Inter,Arial,sans-serif" font-size="84" font-weight="900" letter-spacing="-3">R$</text>
             </svg>
           </div>
           <span class="font-extrabold text-slate-900 text-base tracking-tight">Caixa de Cantina</span>
@@ -760,9 +772,21 @@
     <div class="bg-white rounded-3xl shadow-2xl w-full max-w-sm p-6 animate-modal">
       <div class="flex items-center justify-between mb-4">
         <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-royal-700 text-white flex items-center justify-center shadow-sm">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+          <div class="w-9 h-9 rounded-xl bg-royal-700 flex items-center justify-center shadow-sm overflow-hidden">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="w-9 h-9" aria-hidden="true">
+              <rect width="512" height="512" fill="#1D4ED8"/>
+              <rect x="110" y="218" width="20" height="84" fill="#0A2463"/>
+              <rect x="382" y="218" width="20" height="84" fill="#0A2463"/>
+              <path d="M114 114H170.8L146.8 202A36.4 36.4 0 0 1 74 202Z" fill="#FFFFFF"/>
+              <path d="M170.8 114H227.6L219.6 202A36.4 36.4 0 0 1 146.8 202Z" fill="#0A2463"/>
+              <path d="M227.6 114H284.4L292.4 202A36.4 36.4 0 0 1 219.6 202Z" fill="#FFFFFF"/>
+              <path d="M284.4 114H341.2L365.2 202A36.4 36.4 0 0 1 292.4 202Z" fill="#0A2463"/>
+              <path d="M341.2 114H398L438 202A36.4 36.4 0 0 1 365.2 202Z" fill="#FFFFFF"/>
+              <rect x="74" y="288" width="364" height="26" rx="13" fill="#FFFFFF"/>
+              <rect x="96" y="304" width="320" height="98" rx="8" fill="#FFFFFF"/>
+              <rect x="74" y="394" width="364" height="20" rx="10" fill="#0A2463"/>
+              <path d="M188 250C206 250 248 308 248 344C248 378 222 396 188 396C154 396 128 378 128 344C128 308 170 250 188 250Z" fill="#FFFFFF" stroke="#0A2463" stroke-width="20" stroke-linejoin="round"/>
+              <text x="330" y="374" text-anchor="middle" fill="#0A2463" font-family="Inter,Arial,sans-serif" font-size="84" font-weight="900" letter-spacing="-3">R$</text>
             </svg>
           </div>
           <h3 class="text-base font-extrabold text-slate-900">Instalar Caixa de Cantina</h3>
@@ -842,58 +866,86 @@
         const ctx = canvas.getContext('2d');
         if (!ctx) return '';
 
-        const radius = size * 0.22;
+        const s = size / 512;
+        ctx.save();
+        ctx.scale(s, s);
 
+        // Fundo Azul Royal sólido (iOS/macOS aplicam o recorte arredondado nativamente)
         ctx.fillStyle = '#1D4ED8';
+        ctx.fillRect(0, 0, 512, 512);
+
+        // Hastes verticais da banquinha
+        ctx.fillStyle = '#0A2463';
+        ctx.fillRect(110, 218, 20, 84);
+        ctx.fillRect(382, 218, 20, 84);
+
+        // Toldo com 5 listras grossas (branco e azul-escuro) e borda arredondada
+        const stripes = [
+          { tx1: 114.0, tx2: 170.8, bx1: 74.0,  bx2: 146.8, color: '#FFFFFF' },
+          { tx1: 170.8, tx2: 227.6, bx1: 146.8, bx2: 219.6, color: '#0A2463' },
+          { tx1: 227.6, tx2: 284.4, bx1: 219.6, bx2: 292.4, color: '#FFFFFF' },
+          { tx1: 284.4, tx2: 341.2, bx1: 292.4, bx2: 365.2, color: '#0A2463' },
+          { tx1: 341.2, tx2: 398.0, bx1: 365.2, bx2: 438.0, color: '#FFFFFF' }
+        ];
+
+        stripes.forEach(st => {
+          const cx = (st.bx1 + st.bx2) / 2;
+          const r = (st.bx2 - st.bx1) / 2;
+          ctx.fillStyle = st.color;
+          ctx.beginPath();
+          ctx.moveTo(st.tx1, 114);
+          ctx.lineTo(st.tx2, 114);
+          ctx.lineTo(st.bx2, 202);
+          ctx.arc(cx, 202, r, 0, Math.PI, false);
+          ctx.closePath();
+          ctx.fill();
+        });
+
+        // Função auxiliar para retângulos arredondados
+        function fillRoundRect(x, y, w, h, r, color) {
+          ctx.fillStyle = color;
+          ctx.beginPath();
+          ctx.moveTo(x + r, y);
+          ctx.lineTo(x + w - r, y);
+          ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+          ctx.lineTo(x + w, y + h - r);
+          ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+          ctx.lineTo(x + r, y + h);
+          ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+          ctx.lineTo(x, y + r);
+          ctx.quadraticCurveTo(x, y, x + r, y);
+          ctx.closePath();
+          ctx.fill();
+        }
+
+        // Balcão branco + base azul-escura
+        fillRoundRect(74, 288, 364, 26, 13, '#FFFFFF');
+        fillRoundRect(96, 304, 320, 98, 8, '#FFFFFF');
+        fillRoundRect(74, 394, 364, 20, 10, '#0A2463');
+
+        // Silhueta grande da coxinha (gota) em alto contraste
+        ctx.fillStyle = '#FFFFFF';
+        ctx.strokeStyle = '#0A2463';
+        ctx.lineWidth = 20;
+        ctx.lineJoin = 'round';
         ctx.beginPath();
-        ctx.moveTo(radius, 0);
-        ctx.lineTo(size - radius, 0);
-        ctx.quadraticCurveTo(size, 0, size, radius);
-        ctx.lineTo(size, size - radius);
-        ctx.quadraticCurveTo(size, size, size - radius, size);
-        ctx.lineTo(radius, size);
-        ctx.quadraticCurveTo(0, size, 0, size - radius);
-        ctx.lineTo(0, radius);
-        ctx.quadraticCurveTo(0, 0, radius, 0);
+        ctx.moveTo(188, 250);
+        ctx.bezierCurveTo(206, 250, 248, 308, 248, 344);
+        ctx.bezierCurveTo(248, 378, 222, 396, 188, 396);
+        ctx.bezierCurveTo(154, 396, 128, 378, 128, 344);
+        ctx.bezierCurveTo(128, 308, 170, 250, 188, 250);
         ctx.closePath();
         ctx.fill();
-
-        ctx.strokeStyle = '#FFFFFF';
-        ctx.lineWidth = size * 0.062;
-        ctx.lineCap = 'round';
-        ctx.lineJoin = 'round';
-
-        const padX = size * 0.22;
-        const padY = size * 0.28;
-        const cardW = size - padX * 2;
-        const cardH = size - padY * 2;
-        const cardR = size * 0.08;
-
-        ctx.beginPath();
-        ctx.moveTo(padX + cardR, padY);
-        ctx.lineTo(padX + cardW - cardR, padY);
-        ctx.quadraticCurveTo(padX + cardW, padY, padX + cardW, padY + cardR);
-        ctx.lineTo(padX + cardW, padY + cardH - cardR);
-        ctx.quadraticCurveTo(padX + cardW, padY + cardH, padX + cardW - cardR, padY + cardH);
-        ctx.lineTo(padX + cardR, padY + cardH);
-        ctx.quadraticCurveTo(padX, padY + cardH, padX, padY + cardH - cardR);
-        ctx.lineTo(padX, padY + cardR);
-        ctx.quadraticCurveTo(padX, padY, padX + cardR, padY);
-        ctx.closePath();
         ctx.stroke();
 
-        ctx.beginPath();
-        ctx.moveTo(padX, padY + cardH * 0.36);
-        ctx.lineTo(padX + cardW, padY + cardH * 0.36);
-        ctx.stroke();
+        // Texto R$ robusto no balcão
+        ctx.fillStyle = '#0A2463';
+        ctx.font = '900 84px Inter, -apple-system, BlinkMacSystemFont, Arial, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'alphabetic';
+        ctx.fillText('R$', 330, 374);
 
-        ctx.beginPath();
-        ctx.moveTo(padX + cardW * 0.18, padY + cardH * 0.70);
-        ctx.lineTo(padX + cardW * 0.32, padY + cardH * 0.70);
-        ctx.moveTo(padX + cardW * 0.48, padY + cardH * 0.70);
-        ctx.lineTo(padX + cardW * 0.56, padY + cardH * 0.70);
-        ctx.stroke();
-
+        ctx.restore();
         return canvas.toDataURL('image/png');
       }
 
