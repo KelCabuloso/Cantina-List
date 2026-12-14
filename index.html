@@ -2,21 +2,21 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
   <title>Caixa de Cantina</title>
 
   <!-- Metadados PWA (Instalar como App no iOS, Android e Desktop/Mac Dock) -->
-  <meta name="theme-color" content="#1D4ED8" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#1D4ED8" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0F172A" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Caixa de Cantina" />
-  <link rel="shortcut icon" type="image/png" href="./icon.png?v=4" />
-  <link rel="icon" type="image/png" sizes="512x512" href="./icon.png?v=4" />
-  <link id="pwa-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%231D4ED8'/%3E%3Crect x='110' y='218' width='20' height='84' fill='%230A2463'/%3E%3Crect x='382' y='218' width='20' height='84' fill='%230A2463'/%3E%3Cpath d='M114 114H170.8L146.8 202A36.4 36.4 0 0 1 74 202Z' fill='%23FFFFFF'/%3E%3Cpath d='M170.8 114H227.6L219.6 202A36.4 36.4 0 0 1 146.8 202Z' fill='%230A2463'/%3E%3Cpath d='M227.6 114H284.4L292.4 202A36.4 36.4 0 0 1 219.6 202Z' fill='%23FFFFFF'/%3E%3Cpath d='M284.4 114H341.2L365.2 202A36.4 36.4 0 0 1 292.4 202Z' fill='%230A2463'/%3E%3Cpath d='M341.2 114H398L438 202A36.4 36.4 0 0 1 365.2 202Z' fill='%23FFFFFF'/%3E%3Crect x='74' y='288' width='364' height='26' rx='13' fill='%23FFFFFF'/%3E%3Crect x='96' y='304' width='320' height='98' rx='8' fill='%23FFFFFF'/%3E%3Crect x='74' y='394' width='364' height='20' rx='10' fill='%230A2463'/%3E%3Cpath d='M188 250C206 250 248 308 248 344C248 378 222 396 188 396C154 396 128 378 128 344C128 308 170 250 188 250Z' fill='%23FFFFFF' stroke='%230A2463' stroke-width='20' stroke-linejoin='round'/%3E%3Ctext x='330' y='374' text-anchor='middle' fill='%230A2463' font-family='Inter,Arial,sans-serif' font-size='84' font-weight='900' letter-spacing='-3'%3ER%24%3C/text%3E%3C/svg%3E" />
-  <link id="pwa-apple-icon" rel="apple-touch-icon" sizes="180x180" href="./icon.png?v=4" />
-  <link rel="apple-touch-icon-precomposed" sizes="180x180" href="./icon.png?v=4" />
-  <link id="pwa-manifest" rel="manifest" href="" />
+  <link rel="manifest" href="./manifest.json?v=6" />
+  <link rel="apple-touch-icon" href="./icon.png?v=6" />
+  <link rel="icon" type="image/png" sizes="512x512" href="./icon.png?v=6" />
+  <link rel="shortcut icon" type="image/png" href="./icon.png?v=6" />
 
   <!-- Fonte Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -27,6 +27,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
+      darkMode: 'media',
       theme: {
         extend: {
           fontFamily: {
@@ -44,6 +45,7 @@
               700: '#1D4ED8',
               800: '#1E40AF',
               900: '#1E3A8A',
+              950: '#172554',
             }
           }
         }
@@ -52,16 +54,24 @@
   </script>
 
   <style>
+    html, body {
+      touch-action: manipulation;
+    }
+
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       -webkit-tap-highlight-color: transparent;
+    }
+
+    button, input, a {
+      touch-action: manipulation;
     }
 
     .tabular-nums {
       font-variant-numeric: tabular-nums;
     }
 
-    /* Botão estilo Apple Calculator (Modo Claro) */
+    /* Botão estilo Apple Calculator */
     .calc-key {
       user-select: none;
       -webkit-user-select: none;
@@ -96,14 +106,14 @@
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-900 min-h-screen antialiased selection:bg-royal-100 selection:text-royal-900">
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen antialiased selection:bg-royal-100 dark:selection:bg-royal-900 selection:text-royal-900 dark:selection:text-royal-100">
 
   <!-- ===================================================================== -->
   <!-- VIEW 1: HOME                                                          -->
   <!-- ===================================================================== -->
   <div id="view-home" class="min-h-screen flex flex-col">
     <!-- Cabeçalho Home -->
-    <header class="sticky top-0 z-20 bg-white/85 backdrop-blur-md border-b border-slate-200/80">
+    <header class="sticky top-0 z-20 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
         <div class="flex items-center gap-2.5">
           <div class="w-9 h-9 rounded-xl bg-royal-700 flex items-center justify-center shadow-sm overflow-hidden">
@@ -123,7 +133,7 @@
               <text x="330" y="374" text-anchor="middle" fill="#0A2463" font-family="Inter,Arial,sans-serif" font-size="84" font-weight="900" letter-spacing="-3">R$</text>
             </svg>
           </div>
-          <span class="font-extrabold text-slate-900 text-base tracking-tight">Caixa de Cantina</span>
+          <span class="font-extrabold text-slate-900 dark:text-white text-base tracking-tight">Caixa de Cantina</span>
         </div>
 
         <!-- Botão Instalar App (PWA) -->
@@ -131,7 +141,7 @@
           id="btn-install-app"
           type="button"
           title="Baixar como app"
-          class="px-3.5 py-1.5 rounded-full bg-royal-50 hover:bg-royal-100 active:scale-95 border border-royal-200 text-royal-700 font-bold text-xs sm:text-sm flex items-center gap-1.5 transition"
+          class="px-3.5 py-1.5 rounded-full bg-royal-50 dark:bg-royal-950/70 hover:bg-royal-100 dark:hover:bg-royal-900/70 active:scale-95 border border-royal-200 dark:border-royal-800 text-royal-700 dark:text-royal-300 font-bold text-xs sm:text-sm flex items-center gap-1.5 transition"
         >
           <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
@@ -145,7 +155,7 @@
     <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-10 sm:py-14 flex flex-col items-center">
       <!-- CTA Principal: Começar dia -->
       <section class="flex flex-col items-center text-center mb-12 sm:mb-14">
-        <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-6">
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-6">
           Começar dia
         </h1>
 
@@ -153,7 +163,7 @@
           id="btn-start-day"
           type="button"
           aria-label="Começar novo dia"
-          class="group w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-gradient-to-br from-royal-600 to-royal-800 hover:from-royal-500 hover:to-royal-700 active:scale-95 text-white shadow-xl shadow-royal-700/30 flex items-center justify-center transition-all duration-150 focus:outline-none focus:ring-4 focus:ring-royal-300"
+          class="group w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-gradient-to-br from-royal-600 to-royal-800 hover:from-royal-500 hover:to-royal-700 active:scale-95 text-white shadow-xl shadow-royal-700/30 dark:shadow-royal-950/60 flex items-center justify-center transition-all duration-150 focus:outline-none focus:ring-4 focus:ring-royal-300 dark:focus:ring-royal-800"
         >
           <svg xmlns="http://www.w3.org/2000/svg" class="w-14 h-14 sm:w-16 sm:h-16 transition-transform duration-150 group-hover:scale-110" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
@@ -164,26 +174,35 @@
       <!-- Grade de Dias Anteriores (Estilo Google Sheets) -->
       <section id="days-section" class="w-full hidden">
         <div class="flex items-center justify-between mb-4">
-          <div class="flex items-center gap-2 text-slate-500">
+          <div class="flex items-center gap-2 text-slate-500 dark:text-slate-400">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
             </svg>
             <h2 class="text-xs font-bold uppercase tracking-wider">Dias registrados</h2>
           </div>
-          <span id="days-count-badge" class="text-xs font-semibold text-slate-400 tabular-nums"></span>
+          <span id="days-count-badge" class="text-xs font-semibold text-slate-400 dark:text-slate-500 tabular-nums"></span>
         </div>
 
         <div id="days-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
       </section>
     </main>
 
-    <!-- Rodapé discreto com versão atual e atalho para baixar o icon.png -->
-    <footer class="py-4 px-4 text-center text-[11px] font-medium text-slate-400 select-none">
-      <span>Caixa de Cantina v1.5</span>
-      <span class="mx-1.5 text-slate-300">·</span>
-      <button id="btn-download-icon" type="button" class="underline hover:text-royal-600 transition">
-        Baixar icon.png
-      </button>
+    <!-- Rodapé discreto da Home -->
+    <footer class="py-5 px-4 text-center text-[11px] font-medium text-slate-400 dark:text-slate-500 select-none space-y-1">
+      <p>
+        <span>Caixa de Cantina</span>
+        <span class="mx-1.5 text-slate-300 dark:text-slate-700">·</span>
+        <span>v1.8</span>
+        <span class="mx-1.5 text-slate-300 dark:text-slate-700">·</span>
+        <span>2026</span>
+        <span class="mx-1.5 text-slate-300 dark:text-slate-700">·</span>
+        <button id="btn-download-icon" type="button" class="underline hover:text-royal-600 dark:hover:text-royal-400 transition">
+          Baixar icon.png
+        </button>
+      </p>
+      <p class="text-[11px] text-slate-400/90 dark:text-slate-500">
+        Desenvolvido para Assembleia de Deus em Vila Lúcia
+      </p>
     </footer>
   </div>
 
@@ -192,7 +211,7 @@
   <!-- ===================================================================== -->
   <div id="view-day" class="hidden min-h-screen flex flex-col">
     <!-- Cabeçalho do Dia -->
-    <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+    <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800">
       <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3">
         <!-- Linha Superior: Voltar + Título + Preço do Salgado -->
         <div class="flex items-center justify-between gap-2 sm:gap-4">
@@ -202,15 +221,15 @@
               type="button"
               title="Voltar ao início"
               aria-label="Voltar ao início"
-              class="w-10 h-10 shrink-0 rounded-2xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 flex items-center justify-center transition"
+              class="w-10 h-10 shrink-0 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-95 text-slate-700 dark:text-slate-200 flex items-center justify-center transition"
             >
               <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
               </svg>
             </button>
             <div class="min-w-0">
-              <h1 id="day-title" class="font-extrabold text-slate-900 text-base sm:text-lg truncate">Cantina</h1>
-              <div class="flex items-center gap-1.5 text-[11px] font-medium text-emerald-600">
+              <h1 id="day-title" class="font-extrabold text-slate-900 dark:text-white text-base sm:text-lg truncate">Cantina</h1>
+              <div class="flex items-center gap-1.5 text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
                 <span>Salvo</span>
               </div>
@@ -218,24 +237,24 @@
           </div>
 
           <!-- Preço do Salgado Editável no Topo -->
-          <div class="shrink-0 flex items-center gap-2 bg-royal-50 border border-royal-200/90 rounded-2xl px-3 py-1.5" title="Valor unitário do salgado">
-            <span class="text-xs font-bold text-royal-700">R$</span>
+          <div class="shrink-0 flex items-center gap-2 bg-royal-50 dark:bg-royal-950/60 border border-royal-200/90 dark:border-royal-800/80 rounded-2xl px-3 py-1.5" title="Valor unitário do salgado">
+            <span class="text-xs font-bold text-royal-700 dark:text-royal-300">R$</span>
             <input
               id="input-unit-price"
               type="text"
               inputmode="decimal"
               aria-label="Valor do salgado"
-              class="w-16 sm:w-20 bg-white border border-royal-200 focus:border-royal-600 focus:ring-2 focus:ring-royal-200 rounded-xl px-2 py-1 text-right font-extrabold text-slate-900 text-sm sm:text-base tabular-nums outline-none transition"
+              class="w-16 sm:w-20 bg-white dark:bg-slate-900 border border-royal-200 dark:border-royal-800 focus:border-royal-600 dark:focus:border-royal-400 focus:ring-2 focus:ring-royal-200 dark:focus:ring-royal-900 rounded-xl px-2 py-1 text-right font-extrabold text-slate-900 dark:text-white text-base tabular-nums outline-none transition"
             />
           </div>
         </div>
 
         <!-- Abas: Pedidos / Relatório -->
-        <div class="mt-3 max-w-2xl mx-auto grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-2xl">
+        <div class="mt-3 max-w-2xl mx-auto grid grid-cols-2 gap-1.5 bg-slate-100 dark:bg-slate-800/90 p-1 rounded-2xl">
           <button
             id="tab-orders"
             type="button"
-            class="py-2 rounded-xl text-sm font-bold flex items-center justify-center gap-2 bg-white text-royal-700 shadow-sm transition"
+            class="py-2 rounded-xl text-sm font-bold flex items-center justify-center gap-2 bg-white dark:bg-slate-900 text-royal-700 dark:text-royal-400 shadow-sm transition"
           >
             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
@@ -245,7 +264,7 @@
           <button
             id="tab-report"
             type="button"
-            class="py-2 rounded-xl text-sm font-bold flex items-center justify-center gap-2 text-slate-500 hover:text-slate-800 transition"
+            class="py-2 rounded-xl text-sm font-bold flex items-center justify-center gap-2 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition"
           >
             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
@@ -269,14 +288,14 @@
         <div class="w-full min-w-0 space-y-5">
 
           <!-- Card de Novo Pedido (Minimalista e Rápido) -->
-          <section class="bg-white rounded-3xl border border-slate-200/80 shadow-sm p-4 sm:p-5">
+          <section class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-4 sm:p-5">
             <form id="form-new-order" class="space-y-4">
               <!-- Linha 1: Nome + Quantidade (com atalhos abaixo) + Total -->
               <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-start">
                 <!-- Nome do cliente -->
                 <div class="sm:col-span-5 min-w-0">
                   <div class="relative">
-                    <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">
+                    <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500 pointer-events-none">
                       <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                       </svg>
@@ -286,61 +305,71 @@
                       type="text"
                       autocomplete="off"
                       placeholder="Nome do cliente"
-                      class="w-full h-11 pl-10 pr-3.5 rounded-2xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-royal-600 focus:ring-2 focus:ring-royal-100 text-sm sm:text-base font-medium text-slate-900 placeholder:text-slate-400 outline-none transition"
+                      class="w-full h-11 pl-10 pr-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:bg-white dark:focus:bg-slate-800 focus:border-royal-600 dark:focus:border-royal-400 focus:ring-2 focus:ring-royal-100 dark:focus:ring-royal-900/60 text-base font-medium text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 outline-none transition"
                     />
                   </div>
                 </div>
 
-                <!-- Controle de Quantidade + Atalhos 1..5 de ponta a ponta -->
-                <div class="sm:col-span-4 min-w-0 space-y-2">
-                  <div class="flex items-center gap-1.5">
+                <!-- Controle de Quantidade ("1 salgado" / "X salgados") + Atalhos 1..5 alinhados -->
+                <div class="sm:col-span-4 min-w-0">
+                  <div class="flex items-start gap-1.5">
                     <button
                       id="btn-qty-minus"
                       type="button"
                       aria-label="Diminuir quantidade"
-                      class="w-11 h-11 shrink-0 rounded-2xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 font-bold text-xl flex items-center justify-center transition"
+                      class="w-11 h-11 shrink-0 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-95 text-slate-700 dark:text-slate-200 font-bold text-xl flex items-center justify-center transition"
                     >−</button>
 
-                    <input
-                      id="input-qty"
-                      type="number"
-                      min="1"
-                      max="999"
-                      value="1"
-                      aria-label="Quantidade de salgados"
-                      class="w-full min-w-0 h-11 rounded-2xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-royal-600 focus:ring-2 focus:ring-royal-100 text-center font-extrabold text-slate-900 text-base tabular-nums outline-none transition"
-                    />
+                    <div class="flex-1 min-w-0 space-y-2">
+                      <div
+                        id="qty-box"
+                        class="w-full min-w-0 h-11 px-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus-within:bg-white dark:focus-within:bg-slate-800 focus-within:border-royal-600 dark:focus-within:border-royal-400 focus-within:ring-2 focus-within:ring-royal-100 dark:focus-within:ring-royal-900/60 flex items-center justify-center gap-1 cursor-text transition"
+                      >
+                        <input
+                          id="input-qty"
+                          type="number"
+                          inputmode="numeric"
+                          min="1"
+                          max="999"
+                          value="1"
+                          aria-label="Quantidade de salgados"
+                          style="width: 1.4ch;"
+                          class="bg-transparent text-right font-extrabold text-slate-900 dark:text-white text-base tabular-nums outline-none min-w-[1.4ch] max-w-[4ch]"
+                        />
+                        <span id="input-qty-label" class="text-sm font-semibold text-slate-500 dark:text-slate-400 select-none whitespace-nowrap">salgado</span>
+                      </div>
+
+                      <!-- Atalhos de quantidade 1..5 (mesma largura da caixa do número) -->
+                      <div class="grid grid-cols-5 gap-1 w-full">
+                        <button type="button" data-quick-qty="1" class="quick-qty-btn h-8 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-royal-100 dark:hover:bg-royal-900/60 hover:text-royal-700 dark:hover:text-royal-300 active:scale-95 text-slate-600 dark:text-slate-300 font-bold text-xs tabular-nums transition">1</button>
+                        <button type="button" data-quick-qty="2" class="quick-qty-btn h-8 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-royal-100 dark:hover:bg-royal-900/60 hover:text-royal-700 dark:hover:text-royal-300 active:scale-95 text-slate-600 dark:text-slate-300 font-bold text-xs tabular-nums transition">2</button>
+                        <button type="button" data-quick-qty="3" class="quick-qty-btn h-8 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-royal-100 dark:hover:bg-royal-900/60 hover:text-royal-700 dark:hover:text-royal-300 active:scale-95 text-slate-600 dark:text-slate-300 font-bold text-xs tabular-nums transition">3</button>
+                        <button type="button" data-quick-qty="4" class="quick-qty-btn h-8 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-royal-100 dark:hover:bg-royal-900/60 hover:text-royal-700 dark:hover:text-royal-300 active:scale-95 text-slate-600 dark:text-slate-300 font-bold text-xs tabular-nums transition">4</button>
+                        <button type="button" data-quick-qty="5" class="quick-qty-btn h-8 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-royal-100 dark:hover:bg-royal-900/60 hover:text-royal-700 dark:hover:text-royal-300 active:scale-95 text-slate-600 dark:text-slate-300 font-bold text-xs tabular-nums transition">5</button>
+                      </div>
+                    </div>
 
                     <button
                       id="btn-qty-plus"
                       type="button"
                       aria-label="Aumentar quantidade"
-                      class="w-11 h-11 shrink-0 rounded-2xl bg-royal-100 hover:bg-royal-200 active:scale-95 text-royal-700 font-bold text-xl flex items-center justify-center transition"
+                      class="w-11 h-11 shrink-0 rounded-2xl bg-royal-100 dark:bg-royal-950/80 hover:bg-royal-200 dark:hover:bg-royal-900 active:scale-95 text-royal-700 dark:text-royal-300 font-bold text-xl flex items-center justify-center transition"
                     >+</button>
-                  </div>
-
-                  <!-- Atalhos de quantidade 1..5 (de ponta a ponta) -->
-                  <div class="grid grid-cols-5 gap-1.5 w-full">
-                    <button type="button" data-quick-qty="1" class="quick-qty-btn h-8 rounded-xl bg-slate-100 hover:bg-royal-100 hover:text-royal-700 active:scale-95 text-slate-600 font-bold text-xs tabular-nums transition">1</button>
-                    <button type="button" data-quick-qty="2" class="quick-qty-btn h-8 rounded-xl bg-slate-100 hover:bg-royal-100 hover:text-royal-700 active:scale-95 text-slate-600 font-bold text-xs tabular-nums transition">2</button>
-                    <button type="button" data-quick-qty="3" class="quick-qty-btn h-8 rounded-xl bg-slate-100 hover:bg-royal-100 hover:text-royal-700 active:scale-95 text-slate-600 font-bold text-xs tabular-nums transition">3</button>
-                    <button type="button" data-quick-qty="4" class="quick-qty-btn h-8 rounded-xl bg-slate-100 hover:bg-royal-100 hover:text-royal-700 active:scale-95 text-slate-600 font-bold text-xs tabular-nums transition">4</button>
-                    <button type="button" data-quick-qty="5" class="quick-qty-btn h-8 rounded-xl bg-slate-100 hover:bg-royal-100 hover:text-royal-700 active:scale-95 text-slate-600 font-bold text-xs tabular-nums transition">5</button>
                   </div>
                 </div>
 
                 <!-- Total do Pedido -->
                 <div class="sm:col-span-3 min-w-0">
-                  <div class="h-11 px-3.5 rounded-2xl bg-royal-50 border border-royal-100 flex items-center justify-between sm:justify-center">
-                    <span class="sm:hidden text-xs font-bold uppercase tracking-wider text-royal-600">Total</span>
-                    <span id="preview-order-total" class="font-extrabold text-royal-800 text-base sm:text-lg tabular-nums truncate">R$ 5,00</span>
+                  <div class="h-11 px-3.5 rounded-2xl bg-royal-50 dark:bg-royal-950/60 border border-royal-100 dark:border-royal-900/70 flex items-center justify-between sm:justify-center">
+                    <span class="sm:hidden text-xs font-bold uppercase tracking-wider text-royal-600 dark:text-royal-400">Total</span>
+                    <span id="preview-order-total" class="font-extrabold text-royal-800 dark:text-royal-200 text-base sm:text-lg tabular-nums truncate">R$ 5,00</span>
                   </div>
                 </div>
               </div>
 
               <!-- Linha 2: Status + Botão Adicionar -->
               <div class="flex items-center justify-between gap-2.5 pt-1">
-                <div class="inline-flex bg-slate-100 p-1 rounded-2xl">
+                <div class="inline-flex bg-slate-100 dark:bg-slate-800 p-1 rounded-2xl">
                   <button
                     id="btn-status-pending"
                     type="button"
@@ -356,7 +385,7 @@
                     id="btn-status-paid"
                     type="button"
                     title="Já está pago"
-                    class="px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 text-slate-600 hover:text-slate-900 transition"
+                    class="px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition"
                   >
                     <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
@@ -368,7 +397,7 @@
                 <button
                   type="submit"
                   title="Adicionar pedido"
-                  class="px-4 sm:px-5 py-2.5 rounded-2xl bg-royal-700 hover:bg-royal-800 active:scale-95 text-white font-bold text-sm flex items-center gap-1.5 shadow-md shadow-royal-700/20 transition"
+                  class="px-4 sm:px-5 py-2.5 rounded-2xl bg-royal-700 hover:bg-royal-800 dark:bg-royal-600 dark:hover:bg-royal-500 active:scale-95 text-white font-bold text-sm flex items-center gap-1.5 shadow-md shadow-royal-700/20 dark:shadow-royal-950/50 transition"
                 >
                   <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.8">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
@@ -382,19 +411,19 @@
           <!-- Filtros e Busca -->
           <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
             <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5">
-              <button type="button" data-filter="all" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-royal-700 text-white transition whitespace-nowrap">
+              <button type="button" data-filter="all" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-royal-700 dark:bg-royal-600 text-white transition whitespace-nowrap">
                 Todos (<span id="count-all">0</span>)
               </button>
-              <button type="button" data-filter="pending" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 transition whitespace-nowrap">
+              <button type="button" data-filter="pending" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition whitespace-nowrap">
                 A pagar (<span id="count-pending">0</span>)
               </button>
-              <button type="button" data-filter="paid" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 transition whitespace-nowrap">
+              <button type="button" data-filter="paid" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition whitespace-nowrap">
                 Pagos (<span id="count-paid">0</span>)
               </button>
             </div>
 
             <div class="relative w-full sm:w-52">
-              <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">
+              <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500 pointer-events-none">
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                 </svg>
@@ -403,26 +432,26 @@
                 id="input-search"
                 type="text"
                 placeholder="Buscar..."
-                class="w-full pl-9 pr-3 py-1.5 rounded-full bg-white border border-slate-200 focus:border-royal-600 focus:ring-2 focus:ring-royal-100 text-xs sm:text-sm text-slate-800 placeholder:text-slate-400 outline-none transition"
+                class="w-full pl-9 pr-3 py-1.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 focus:border-royal-600 dark:focus:border-royal-400 focus:ring-2 focus:ring-royal-100 dark:focus:ring-royal-900/60 text-base sm:text-sm text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 outline-none transition"
               />
             </div>
           </section>
 
           <!-- Lista de Pedidos -->
-          <section class="bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden">
-            <div id="orders-list" class="divide-y divide-slate-100"></div>
+          <section class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden">
+            <div id="orders-list" class="divide-y divide-slate-100 dark:divide-slate-800/80"></div>
             <div id="orders-empty" class="hidden py-12 px-4 text-center">
-              <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 mx-auto mb-3 flex items-center justify-center">
+              <div class="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500 mx-auto mb-3 flex items-center justify-center">
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
                 </svg>
               </div>
-              <p class="text-sm font-semibold text-slate-500">Nenhum pedido ainda</p>
+              <p class="text-sm font-semibold text-slate-500 dark:text-slate-400">Nenhum pedido ainda</p>
             </div>
           </section>
         </div>
 
-        <!-- COLUNA DIREITA (DESKTOP): Calculadora de Troco Estilo Apple (Modo Claro) -->
+        <!-- COLUNA DIREITA (DESKTOP): Calculadora de Troco Estilo Apple -->
         <aside class="hidden lg:flex justify-end sticky top-32">
           <div id="desktop-calc-slot" class="w-[292px]"></div>
         </aside>
@@ -435,40 +464,40 @@
     <main id="panel-report" class="hidden flex-1 max-w-3xl w-full mx-auto px-4 sm:px-6 py-6 pb-16 space-y-5">
       <!-- Cards de Métricas -->
       <section class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div class="bg-white rounded-3xl border border-slate-200/80 p-4 shadow-sm">
-          <div class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-2">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-4 shadow-sm">
+          <div class="w-8 h-8 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-2">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
               <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
             </svg>
           </div>
-          <p class="text-xs font-semibold text-slate-500">Pagos</p>
-          <p id="rep-paid-count" class="text-2xl font-extrabold text-slate-900 tabular-nums mt-0.5">0</p>
-          <p id="rep-paid-value" class="text-xs font-bold text-emerald-600 tabular-nums mt-0.5">R$ 0,00</p>
+          <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">Pagos</p>
+          <p id="rep-paid-count" class="text-2xl font-extrabold text-slate-900 dark:text-white tabular-nums mt-0.5">0</p>
+          <p id="rep-paid-value" class="text-xs font-bold text-emerald-600 dark:text-emerald-400 tabular-nums mt-0.5">R$ 0,00</p>
         </div>
 
-        <div class="bg-white rounded-3xl border border-slate-200/80 p-4 shadow-sm">
-          <div class="w-8 h-8 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-2">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-4 shadow-sm">
+          <div class="w-8 h-8 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center mb-2">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
           </div>
-          <p class="text-xs font-semibold text-slate-500">A pagar</p>
-          <p id="rep-pending-count" class="text-2xl font-extrabold text-slate-900 tabular-nums mt-0.5">0</p>
-          <p id="rep-pending-value" class="text-xs font-bold text-amber-600 tabular-nums mt-0.5">R$ 0,00</p>
+          <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">A pagar</p>
+          <p id="rep-pending-count" class="text-2xl font-extrabold text-slate-900 dark:text-white tabular-nums mt-0.5">0</p>
+          <p id="rep-pending-value" class="text-xs font-bold text-amber-600 dark:text-amber-400 tabular-nums mt-0.5">R$ 0,00</p>
         </div>
 
-        <div class="bg-white rounded-3xl border border-slate-200/80 p-4 shadow-sm">
-          <div class="w-8 h-8 rounded-xl bg-royal-50 text-royal-700 flex items-center justify-center mb-2">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-4 shadow-sm">
+          <div class="w-8 h-8 rounded-xl bg-royal-50 dark:bg-royal-950/60 text-royal-700 dark:text-royal-400 flex items-center justify-center mb-2">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
             </svg>
           </div>
-          <p class="text-xs font-semibold text-slate-500">Salgados</p>
-          <p id="rep-total-qty" class="text-2xl font-extrabold text-slate-900 tabular-nums mt-0.5">0</p>
-          <p id="rep-unit-price" class="text-xs font-semibold text-slate-400 tabular-nums mt-0.5">R$ 0,00/un</p>
+          <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">Salgados</p>
+          <p id="rep-total-qty" class="text-2xl font-extrabold text-slate-900 dark:text-white tabular-nums mt-0.5">0</p>
+          <p id="rep-unit-price" class="text-xs font-semibold text-slate-400 dark:text-slate-500 tabular-nums mt-0.5">R$ 0,00/un</p>
         </div>
 
-        <div class="bg-royal-700 text-white rounded-3xl p-4 shadow-md shadow-royal-700/20">
+        <div class="bg-royal-700 dark:bg-royal-600 text-white rounded-3xl p-4 shadow-md shadow-royal-700/20 dark:shadow-royal-950/50">
           <div class="w-8 h-8 rounded-xl bg-white/15 flex items-center justify-center mb-2">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -481,16 +510,16 @@
       </section>
 
       <!-- Lista Rápida de Pendentes -->
-      <section class="bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden">
-        <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between">
+      <section class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden">
+        <div class="px-5 py-3.5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
           <div class="flex items-center gap-2">
             <span class="w-2 h-2 rounded-full bg-amber-500"></span>
-            <h2 class="text-sm font-extrabold text-slate-900">Pendentes</h2>
+            <h2 class="text-sm font-extrabold text-slate-900 dark:text-white">Pendentes</h2>
           </div>
-          <span id="rep-pending-badge" class="text-xs font-bold text-amber-600 tabular-nums">0</span>
+          <span id="rep-pending-badge" class="text-xs font-bold text-amber-600 dark:text-amber-400 tabular-nums">0</span>
         </div>
-        <div id="rep-pending-list" class="divide-y divide-slate-100"></div>
-        <div id="rep-pending-empty" class="hidden py-8 text-center text-sm font-semibold text-emerald-600">
+        <div id="rep-pending-list" class="divide-y divide-slate-100 dark:divide-slate-800/80"></div>
+        <div id="rep-pending-empty" class="hidden py-8 text-center text-sm font-semibold text-emerald-600 dark:text-emerald-400">
           Tudo pago!
         </div>
       </section>
@@ -499,7 +528,7 @@
       <button
         id="btn-copy-summary"
         type="button"
-        class="w-full py-3.5 rounded-2xl bg-royal-700 hover:bg-royal-800 active:scale-[0.99] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-md shadow-royal-700/20 transition"
+        class="w-full py-3.5 rounded-2xl bg-royal-700 hover:bg-royal-800 dark:bg-royal-600 dark:hover:bg-royal-500 active:scale-[0.99] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-md shadow-royal-700/20 dark:shadow-royal-950/50 transition"
       >
         <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
@@ -514,53 +543,53 @@
       type="button"
       aria-label="Abrir calculadora de troco"
       title="Calculadora de troco"
-      class="lg:hidden fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-royal-700 hover:bg-royal-800 active:scale-95 text-white shadow-xl shadow-royal-700/35 flex items-center justify-center transition"
+      class="lg:hidden fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-royal-700 hover:bg-royal-800 dark:bg-royal-600 dark:hover:bg-royal-500 active:scale-95 text-white shadow-xl shadow-royal-700/35 dark:shadow-black/50 flex items-center justify-center transition"
     >
       <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.1">
         <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
       </svg>
-      <span id="fab-active-dot" class="hidden absolute top-1 right-1 w-3.5 h-3.5 rounded-full bg-emerald-400 border-2 border-white"></span>
+      <span id="fab-active-dot" class="hidden absolute top-1 right-1 w-3.5 h-3.5 rounded-full bg-emerald-400 border-2 border-white dark:border-slate-900"></span>
     </button>
   </div>
 
   <!-- ===================================================================== -->
-  <!-- TEMPLATE DA CALCULADORA DE TROCO (Modo Claro estilo Apple)            -->
+  <!-- TEMPLATE DA CALCULADORA DE TROCO (Estilo Apple - Claro/Escuro auto)   -->
   <!-- ===================================================================== -->
   <div id="calc-widget-wrapper" class="hidden">
-    <div id="calc-card" class="bg-[#EFEFF4] border border-slate-200/90 rounded-[28px] p-4 shadow-sm transition-opacity duration-200">
+    <div id="calc-card" class="bg-[#EFEFF4] dark:bg-[#1C1C1E] border border-slate-200/90 dark:border-slate-800 rounded-[28px] p-4 shadow-sm transition-opacity duration-200">
       <!-- Topo compacto: indicador do alvo (Pedido atual ou Cliente) -->
       <div class="flex items-center justify-between mb-2.5 min-h-[24px]">
         <div class="flex items-center gap-1.5 min-w-0">
           <span id="calc-target-dot" class="w-2 h-2 rounded-full bg-royal-600 shrink-0"></span>
-          <span id="calc-target-label" class="text-xs font-bold text-slate-600 truncate">Novo pedido</span>
+          <span id="calc-target-label" class="text-xs font-bold text-slate-600 dark:text-slate-300 truncate">Novo pedido</span>
         </div>
         <button
           id="btn-calc-clear-target"
           type="button"
           title="Desmarcar cliente"
-          class="hidden w-6 h-6 rounded-full bg-slate-200/90 hover:bg-slate-300 text-slate-600 text-xs font-bold flex items-center justify-center transition shrink-0"
+          class="hidden w-6 h-6 rounded-full bg-slate-200/90 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-slate-600 dark:text-slate-200 text-xs font-bold flex items-center justify-center transition shrink-0"
         >×</button>
       </div>
 
       <!-- Visor -->
-      <div class="bg-white rounded-2xl p-3.5 mb-3 shadow-inner border border-slate-200/60 space-y-2">
+      <div class="bg-white dark:bg-[#2C2C2E] rounded-2xl p-3.5 mb-3 shadow-inner border border-slate-200/60 dark:border-slate-700/60 space-y-2">
         <!-- Total a pagar (sincronizado) -->
-        <div class="flex items-center justify-between text-xs text-slate-400 font-semibold">
+        <div class="flex items-center justify-between text-xs text-slate-400 dark:text-slate-400 font-semibold">
           <span>Total</span>
-          <span id="calc-due-display" class="text-slate-700 font-bold tabular-nums text-sm">R$ 5,00</span>
+          <span id="calc-due-display" class="text-slate-700 dark:text-slate-200 font-bold tabular-nums text-sm">R$ 5,00</span>
         </div>
 
         <!-- Troco pra... (valor entregue pelo cliente) -->
-        <div class="flex items-baseline justify-between gap-2 pt-1 border-t border-slate-100">
-          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 shrink-0">Troco pra</span>
-          <span id="calc-received-display" class="text-2xl font-extrabold text-slate-900 tabular-nums truncate">R$ 0,00</span>
+        <div class="flex items-baseline justify-between gap-2 pt-1 border-t border-slate-100 dark:border-slate-700/70">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-400 shrink-0">Troco pra</span>
+          <span id="calc-received-display" class="text-2xl font-extrabold text-slate-900 dark:text-white tabular-nums truncate">R$ 0,00</span>
         </div>
 
         <!-- Resultado do Troco (Só aparece quando o usuário preencher o valor) -->
-        <div id="calc-change-box" class="hidden pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+        <div id="calc-change-box" class="hidden pt-2 border-t border-slate-100 dark:border-slate-700/70 flex items-center justify-between gap-2">
           <div class="min-w-0">
-            <span id="calc-change-label" class="block text-[10px] font-bold uppercase tracking-wider text-emerald-600">Troco</span>
-            <span id="calc-change-value" class="text-xl font-extrabold text-emerald-600 tabular-nums">R$ 0,00</span>
+            <span id="calc-change-label" class="block text-[10px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Troco</span>
+            <span id="calc-change-value" class="text-xl font-extrabold text-emerald-600 dark:text-emerald-400 tabular-nums">R$ 0,00</span>
           </div>
           <button
             id="btn-calc-mark-paid"
@@ -575,40 +604,40 @@
         </div>
       </div>
 
-      <!-- Teclado (estilo Apple Light + coluna direita em Azul Royal para notas) -->
+      <!-- Teclado (estilo Apple + coluna direita em Azul Royal para notas) -->
       <div class="grid grid-cols-4 gap-2">
         <!-- Linha 1 -->
-        <button type="button" data-calc-action="ac" class="calc-key h-11 rounded-2xl bg-slate-300/80 hover:bg-slate-300 text-slate-800 font-bold text-sm">AC</button>
-        <button type="button" data-calc-action="back" aria-label="Apagar" class="calc-key h-11 rounded-2xl bg-slate-300/80 hover:bg-slate-300 text-slate-800 font-bold text-base flex items-center justify-center">
+        <button type="button" data-calc-action="ac" class="calc-key h-11 rounded-2xl bg-slate-300/80 dark:bg-[#636366] hover:bg-slate-300 dark:hover:bg-[#76767A] text-slate-800 dark:text-white font-bold text-sm">AC</button>
+        <button type="button" data-calc-action="back" aria-label="Apagar" class="calc-key h-11 rounded-2xl bg-slate-300/80 dark:bg-[#636366] hover:bg-slate-300 dark:hover:bg-[#76767A] text-slate-800 dark:text-white font-bold text-base flex items-center justify-center">
           <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.1">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2M3 12l6.414 6.414a2 2 0 001.414.586H19a2 2 0 002-2V7a2 2 0 00-2-2h-8.172a2 2 0 00-1.414.586L3 12z" />
           </svg>
         </button>
-        <button type="button" data-calc-action="exact" class="calc-key h-11 rounded-2xl bg-slate-300/80 hover:bg-slate-300 text-slate-800 font-bold text-xs">Exato</button>
-        <button type="button" data-calc-note="5" class="calc-key h-11 rounded-2xl bg-royal-600 hover:bg-royal-700 text-white font-bold text-xs tabular-nums">+5</button>
+        <button type="button" data-calc-action="exact" class="calc-key h-11 rounded-2xl bg-slate-300/80 dark:bg-[#636366] hover:bg-slate-300 dark:hover:bg-[#76767A] text-slate-800 dark:text-white font-bold text-xs">Exato</button>
+        <button type="button" data-calc-note="5" class="calc-key h-11 rounded-2xl bg-royal-600 hover:bg-royal-700 dark:hover:bg-royal-500 text-white font-bold text-xs tabular-nums">+5</button>
 
         <!-- Linha 2 -->
-        <button type="button" data-calc-digit="7" class="calc-key h-11 rounded-2xl bg-white hover:bg-slate-50 text-slate-900 font-bold text-lg shadow-xs">7</button>
-        <button type="button" data-calc-digit="8" class="calc-key h-11 rounded-2xl bg-white hover:bg-slate-50 text-slate-900 font-bold text-lg shadow-xs">8</button>
-        <button type="button" data-calc-digit="9" class="calc-key h-11 rounded-2xl bg-white hover:bg-slate-50 text-slate-900 font-bold text-lg shadow-xs">9</button>
-        <button type="button" data-calc-note="10" class="calc-key h-11 rounded-2xl bg-royal-600 hover:bg-royal-700 text-white font-bold text-xs tabular-nums">+10</button>
+        <button type="button" data-calc-digit="7" class="calc-key h-11 rounded-2xl bg-white dark:bg-[#3A3A3C] hover:bg-slate-50 dark:hover:bg-[#48484A] text-slate-900 dark:text-white font-bold text-lg shadow-xs">7</button>
+        <button type="button" data-calc-digit="8" class="calc-key h-11 rounded-2xl bg-white dark:bg-[#3A3A3C] hover:bg-slate-50 dark:hover:bg-[#48484A] text-slate-900 dark:text-white font-bold text-lg shadow-xs">8</button>
+        <button type="button" data-calc-digit="9" class="calc-key h-11 rounded-2xl bg-white dark:bg-[#3A3A3C] hover:bg-slate-50 dark:hover:bg-[#48484A] text-slate-900 dark:text-white font-bold text-lg shadow-xs">9</button>
+        <button type="button" data-calc-note="10" class="calc-key h-11 rounded-2xl bg-royal-600 hover:bg-royal-700 dark:hover:bg-royal-500 text-white font-bold text-xs tabular-nums">+10</button>
 
         <!-- Linha 3 -->
-        <button type="button" data-calc-digit="4" class="calc-key h-11 rounded-2xl bg-white hover:bg-slate-50 text-slate-900 font-bold text-lg shadow-xs">4</button>
-        <button type="button" data-calc-digit="5" class="calc-key h-11 rounded-2xl bg-white hover:bg-slate-50 text-slate-900 font-bold text-lg shadow-xs">5</button>
-        <button type="button" data-calc-digit="6" class="calc-key h-11 rounded-2xl bg-white hover:bg-slate-50 text-slate-900 font-bold text-lg shadow-xs">6</button>
-        <button type="button" data-calc-note="20" class="calc-key h-11 rounded-2xl bg-royal-600 hover:bg-royal-700 text-white font-bold text-xs tabular-nums">+20</button>
+        <button type="button" data-calc-digit="4" class="calc-key h-11 rounded-2xl bg-white dark:bg-[#3A3A3C] hover:bg-slate-50 dark:hover:bg-[#48484A] text-slate-900 dark:text-white font-bold text-lg shadow-xs">4</button>
+        <button type="button" data-calc-digit="5" class="calc-key h-11 rounded-2xl bg-white dark:bg-[#3A3A3C] hover:bg-slate-50 dark:hover:bg-[#48484A] text-slate-900 dark:text-white font-bold text-lg shadow-xs">5</button>
+        <button type="button" data-calc-digit="6" class="calc-key h-11 rounded-2xl bg-white dark:bg-[#3A3A3C] hover:bg-slate-50 dark:hover:bg-[#48484A] text-slate-900 dark:text-white font-bold text-lg shadow-xs">6</button>
+        <button type="button" data-calc-note="20" class="calc-key h-11 rounded-2xl bg-royal-600 hover:bg-royal-700 dark:hover:bg-royal-500 text-white font-bold text-xs tabular-nums">+20</button>
 
         <!-- Linha 4 -->
-        <button type="button" data-calc-digit="1" class="calc-key h-11 rounded-2xl bg-white hover:bg-slate-50 text-slate-900 font-bold text-lg shadow-xs">1</button>
-        <button type="button" data-calc-digit="2" class="calc-key h-11 rounded-2xl bg-white hover:bg-slate-50 text-slate-900 font-bold text-lg shadow-xs">2</button>
-        <button type="button" data-calc-digit="3" class="calc-key h-11 rounded-2xl bg-white hover:bg-slate-50 text-slate-900 font-bold text-lg shadow-xs">3</button>
-        <button type="button" data-calc-note="50" class="calc-key h-11 rounded-2xl bg-royal-600 hover:bg-royal-700 text-white font-bold text-xs tabular-nums">+50</button>
+        <button type="button" data-calc-digit="1" class="calc-key h-11 rounded-2xl bg-white dark:bg-[#3A3A3C] hover:bg-slate-50 dark:hover:bg-[#48484A] text-slate-900 dark:text-white font-bold text-lg shadow-xs">1</button>
+        <button type="button" data-calc-digit="2" class="calc-key h-11 rounded-2xl bg-white dark:bg-[#3A3A3C] hover:bg-slate-50 dark:hover:bg-[#48484A] text-slate-900 dark:text-white font-bold text-lg shadow-xs">2</button>
+        <button type="button" data-calc-digit="3" class="calc-key h-11 rounded-2xl bg-white dark:bg-[#3A3A3C] hover:bg-slate-50 dark:hover:bg-[#48484A] text-slate-900 dark:text-white font-bold text-lg shadow-xs">3</button>
+        <button type="button" data-calc-note="50" class="calc-key h-11 rounded-2xl bg-royal-600 hover:bg-royal-700 dark:hover:bg-royal-500 text-white font-bold text-xs tabular-nums">+50</button>
 
         <!-- Linha 5 -->
-        <button type="button" data-calc-digit="0" class="calc-key col-span-2 h-11 rounded-2xl bg-white hover:bg-slate-50 text-slate-900 font-bold text-lg shadow-xs">0</button>
-        <button type="button" data-calc-digit="," class="calc-key h-11 rounded-2xl bg-white hover:bg-slate-50 text-slate-900 font-bold text-lg shadow-xs">,</button>
-        <button type="button" data-calc-note="100" class="calc-key h-11 rounded-2xl bg-royal-600 hover:bg-royal-700 text-white font-bold text-xs tabular-nums">+100</button>
+        <button type="button" data-calc-digit="0" class="calc-key col-span-2 h-11 rounded-2xl bg-white dark:bg-[#3A3A3C] hover:bg-slate-50 dark:hover:bg-[#48484A] text-slate-900 dark:text-white font-bold text-lg shadow-xs">0</button>
+        <button type="button" data-calc-digit="," class="calc-key h-11 rounded-2xl bg-white dark:bg-[#3A3A3C] hover:bg-slate-50 dark:hover:bg-[#48484A] text-slate-900 dark:text-white font-bold text-lg shadow-xs">,</button>
+        <button type="button" data-calc-note="100" class="calc-key h-11 rounded-2xl bg-royal-600 hover:bg-royal-700 dark:hover:bg-royal-500 text-white font-bold text-xs tabular-nums">+100</button>
       </div>
     </div>
   </div>
@@ -616,14 +645,14 @@
   <!-- ===================================================================== -->
   <!-- MODAL 1: CRIAR NOVO DIA (Com Doodle Minimalista de Coxinha + Tag R$)  -->
   <!-- ===================================================================== -->
-  <div id="modal-new-day" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/45 backdrop-blur-sm">
-    <div class="relative bg-white rounded-3xl shadow-2xl w-full max-w-xs sm:max-w-sm p-6 animate-modal">
+  <div id="modal-new-day" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 dark:bg-black/70 backdrop-blur-sm">
+    <div class="relative bg-white dark:bg-slate-900 border border-transparent dark:border-slate-800 rounded-3xl shadow-2xl w-full max-w-xs sm:max-w-sm p-6 animate-modal">
       <!-- Botão Fechar -->
       <button
         id="btn-close-new-day"
         type="button"
         aria-label="Fechar"
-        class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-800 font-bold flex items-center justify-center transition"
+        class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white font-bold flex items-center justify-center transition"
       >×</button>
 
       <!-- Ilustração Doodle Minimalista: Coxinha com Tag R$ -->
@@ -631,13 +660,12 @@
         <div class="w-24 h-20 flex items-center justify-center mb-1">
           <svg viewBox="0 0 104 82" class="w-24 h-20 overflow-visible" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <!-- Sombra suave sob a coxinha -->
-            <ellipse cx="38" cy="74" rx="20" ry="3.5" fill="#DBEAFE" />
+            <ellipse cx="38" cy="74" rx="20" ry="3.5" class="fill-royal-100 dark:fill-royal-950" />
 
-            <!-- Corpo da Coxinha (formato gota clássico, traço doodle limpo) -->
+            <!-- Corpo da Coxinha -->
             <path
               d="M38 11 C43 11, 54 31, 57 45 C60 59, 51 71, 38 71 C25 71, 16 59, 19 45 C22 31, 33 11, 38 11 Z"
-              fill="#EFF6FF"
-              stroke="#1D4ED8"
+              class="fill-royal-50 dark:fill-royal-950/90 stroke-royal-700 dark:stroke-royal-400"
               stroke-width="2.4"
               stroke-linecap="round"
               stroke-linejoin="round"
@@ -646,21 +674,21 @@
             <!-- Brilho / curva doodle na lateral esquerda da coxinha -->
             <path
               d="M27 44 C25 51, 27 58, 32 62"
-              stroke="#93C5FD"
+              class="stroke-royal-300 dark:stroke-royal-600"
               stroke-width="2.2"
               stroke-linecap="round"
             />
 
             <!-- Pontinhos minimalistas da casquinha empanada -->
-            <circle cx="38" cy="34" r="1.4" fill="#60A5FA" />
-            <circle cx="45" cy="48" r="1.4" fill="#60A5FA" />
-            <circle cx="37" cy="56" r="1.3" fill="#60A5FA" />
-            <circle cx="44" cy="39" r="1.1" fill="#93C5FD" />
+            <circle cx="38" cy="34" r="1.4" class="fill-royal-400 dark:fill-royal-500" />
+            <circle cx="45" cy="48" r="1.4" class="fill-royal-400 dark:fill-royal-500" />
+            <circle cx="37" cy="56" r="1.3" class="fill-royal-400 dark:fill-royal-500" />
+            <circle cx="44" cy="39" r="1.1" class="fill-royal-300 dark:fill-royal-600" />
 
             <!-- Cordinha ligando a coxinha à etiqueta -->
             <path
               d="M49 28 Q56 23 62 30"
-              stroke="#1D4ED8"
+              class="stroke-royal-700 dark:stroke-royal-400"
               stroke-width="2"
               stroke-linecap="round"
               fill="none"
@@ -670,19 +698,16 @@
             <g transform="translate(56, 22) rotate(13)">
               <path
                 d="M1 12 L10 3 L37 3 A4 4 0 0 1 41 7 L41 17 A4 4 0 0 1 37 21 L10 21 Z"
-                fill="#FFFFFF"
-                stroke="#1D4ED8"
+                class="fill-white dark:fill-slate-900 stroke-royal-700 dark:stroke-royal-400"
                 stroke-width="2.2"
                 stroke-linejoin="round"
               />
-              <!-- Furinho da tag -->
-              <circle cx="9.5" cy="12" r="1.8" fill="#1D4ED8" />
-              <!-- Apenas R$ na etiqueta -->
+              <circle cx="9.5" cy="12" r="1.8" class="fill-royal-700 dark:fill-royal-400" />
               <text
                 x="25.5"
                 y="16"
                 text-anchor="middle"
-                fill="#1D4ED8"
+                class="fill-royal-700 dark:fill-royal-400"
                 font-family="Inter, system-ui, sans-serif"
                 font-size="11.5"
                 font-weight="800"
@@ -692,44 +717,52 @@
           </svg>
         </div>
 
-        <h2 class="text-lg font-extrabold text-slate-900 tracking-tight">Novo dia</h2>
+        <h2 class="text-lg font-extrabold text-slate-900 dark:text-white tracking-tight">Novo dia</h2>
 
         <!-- Data bem discreta (editável apenas se tocar) -->
-        <div class="mt-1 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-50 hover:bg-slate-100 border border-transparent focus-within:border-slate-200 focus-within:bg-white transition">
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-slate-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <div class="mt-1 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-50 dark:bg-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-800 border border-transparent focus-within:border-slate-200 dark:focus-within:border-slate-700 focus-within:bg-white dark:focus-within:bg-slate-800 transition">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-slate-400 dark:text-slate-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
           </svg>
           <input
             id="modal-day-name"
             type="text"
             aria-label="Nome ou data do dia"
-            class="w-36 bg-transparent text-center text-xs font-medium text-slate-500 focus:text-slate-800 outline-none"
+            class="w-36 bg-transparent text-center text-xs font-medium text-slate-500 dark:text-slate-400 focus:text-slate-800 dark:focus:text-slate-200 outline-none"
           />
         </div>
       </div>
 
       <form id="form-new-day" class="space-y-4">
-        <!-- Campo Principal: Valor do Salgado -->
+        <!-- Campo Principal: Valor do Salgado (começa em branco + opções rápidas) -->
         <div>
-          <label for="modal-day-price" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 text-center mb-1.5">
+          <label for="modal-day-price" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 text-center mb-1.5">
             Salgado (R$)
           </label>
           <div class="relative">
-            <span class="absolute left-4 top-1/2 -translate-y-1/2 text-base font-bold text-royal-600 pointer-events-none">R$</span>
+            <span class="absolute left-4 top-1/2 -translate-y-1/2 text-base font-bold text-royal-600 dark:text-royal-400 pointer-events-none">R$</span>
             <input
               id="modal-day-price"
               type="text"
               inputmode="decimal"
-              value="5,00"
+              placeholder="0,00"
               required
-              class="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-slate-50 border-2 border-royal-500 focus:bg-white focus:ring-4 focus:ring-royal-100 text-center text-2xl font-extrabold text-slate-900 tabular-nums outline-none transition"
+              class="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border-2 border-royal-500 focus:bg-white dark:focus:bg-slate-800 focus:ring-4 focus:ring-royal-100 dark:focus:ring-royal-900/60 text-center text-2xl font-extrabold text-slate-900 dark:text-white placeholder:text-slate-300 dark:placeholder:text-slate-600 tabular-nums outline-none transition"
             />
+          </div>
+
+          <!-- Opções rápidas de valor do salgado -->
+          <div class="grid grid-cols-4 gap-1.5 mt-2.5">
+            <button type="button" data-quick-price="3" class="quick-price-btn py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-royal-100 dark:hover:bg-royal-900/60 hover:text-royal-700 dark:hover:text-royal-300 active:scale-95 text-slate-700 dark:text-slate-200 font-bold text-xs tabular-nums transition">R$ 3</button>
+            <button type="button" data-quick-price="5" class="quick-price-btn py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-royal-100 dark:hover:bg-royal-900/60 hover:text-royal-700 dark:hover:text-royal-300 active:scale-95 text-slate-700 dark:text-slate-200 font-bold text-xs tabular-nums transition">R$ 5</button>
+            <button type="button" data-quick-price="7" class="quick-price-btn py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-royal-100 dark:hover:bg-royal-900/60 hover:text-royal-700 dark:hover:text-royal-300 active:scale-95 text-slate-700 dark:text-slate-200 font-bold text-xs tabular-nums transition">R$ 7</button>
+            <button type="button" data-quick-price="10" class="quick-price-btn py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-royal-100 dark:hover:bg-royal-900/60 hover:text-royal-700 dark:hover:text-royal-300 active:scale-95 text-slate-700 dark:text-slate-200 font-bold text-xs tabular-nums transition">R$ 10</button>
           </div>
         </div>
 
         <button
           type="submit"
-          class="w-full py-3.5 rounded-2xl bg-royal-700 hover:bg-royal-800 active:scale-[0.98] text-white font-bold text-base shadow-lg shadow-royal-700/25 transition"
+          class="w-full py-3.5 rounded-2xl bg-royal-700 hover:bg-royal-800 dark:bg-royal-600 dark:hover:bg-royal-500 active:scale-[0.98] text-white font-bold text-base shadow-lg shadow-royal-700/25 dark:shadow-royal-950/60 transition"
         >
           Criar
         </button>
@@ -740,14 +773,14 @@
   <!-- ===================================================================== -->
   <!-- MODAL 2: CALCULADORA NO MOBILE                                        -->
   <!-- ===================================================================== -->
-  <div id="modal-mobile-calc" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-3 sm:p-4 bg-slate-900/45 backdrop-blur-sm">
+  <div id="modal-mobile-calc" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-3 sm:p-4 bg-slate-900/50 dark:bg-black/70 backdrop-blur-sm">
     <div class="w-full max-w-[320px] animate-modal">
       <div class="flex justify-end mb-2">
         <button
           id="btn-close-mobile-calc"
           type="button"
           aria-label="Fechar calculadora"
-          class="w-9 h-9 rounded-full bg-white/90 hover:bg-white text-slate-700 font-bold shadow flex items-center justify-center transition"
+          class="w-9 h-9 rounded-full bg-white/90 dark:bg-slate-800/95 hover:bg-white dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold shadow flex items-center justify-center transition"
         >×</button>
       </div>
       <div id="mobile-calc-slot"></div>
@@ -757,17 +790,17 @@
   <!-- ===================================================================== -->
   <!-- MODAL 3: CONFIRMAÇÃO GENÉRICA (Substitui confirm())                   -->
   <!-- ===================================================================== -->
-  <div id="modal-confirm" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/45 backdrop-blur-sm">
-    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-xs p-6 animate-modal text-center">
-      <div class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 mx-auto mb-3 flex items-center justify-center">
+  <div id="modal-confirm" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 dark:bg-black/70 backdrop-blur-sm">
+    <div class="bg-white dark:bg-slate-900 border border-transparent dark:border-slate-800 rounded-3xl shadow-2xl w-full max-w-xs p-6 animate-modal text-center">
+      <div class="w-12 h-12 rounded-2xl bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 mx-auto mb-3 flex items-center justify-center">
         <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
         </svg>
       </div>
-      <h3 id="confirm-title" class="text-base font-extrabold text-slate-900 mb-1">Excluir?</h3>
-      <p id="confirm-desc" class="text-xs text-slate-500 mb-5"></p>
+      <h3 id="confirm-title" class="text-base font-extrabold text-slate-900 dark:text-white mb-1">Excluir?</h3>
+      <p id="confirm-desc" class="text-xs text-slate-500 dark:text-slate-400 mb-5"></p>
       <div class="grid grid-cols-2 gap-2.5">
-        <button id="btn-confirm-cancel" type="button" class="py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">
+        <button id="btn-confirm-cancel" type="button" class="py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-sm transition">
           Cancelar
         </button>
         <button id="btn-confirm-ok" type="button" class="py-2.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm transition">
@@ -780,8 +813,8 @@
   <!-- ===================================================================== -->
   <!-- MODAL 4: INSTALAR COMO APP (iOS / ANDROID / DESKTOP)                  -->
   <!-- ===================================================================== -->
-  <div id="modal-install-app" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/45 backdrop-blur-sm">
-    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-sm p-6 animate-modal">
+  <div id="modal-install-app" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 dark:bg-black/70 backdrop-blur-sm">
+    <div class="bg-white dark:bg-slate-900 border border-transparent dark:border-slate-800 rounded-3xl shadow-2xl w-full max-w-sm p-6 animate-modal">
       <div class="flex items-center justify-between mb-4">
         <div class="flex items-center gap-2.5">
           <div class="w-9 h-9 rounded-xl bg-royal-700 flex items-center justify-center shadow-sm overflow-hidden">
@@ -801,34 +834,34 @@
               <text x="330" y="374" text-anchor="middle" fill="#0A2463" font-family="Inter,Arial,sans-serif" font-size="84" font-weight="900" letter-spacing="-3">R$</text>
             </svg>
           </div>
-          <h3 class="text-base font-extrabold text-slate-900">Instalar Caixa de Cantina</h3>
+          <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Instalar Caixa de Cantina</h3>
         </div>
-        <button id="btn-close-install-modal" type="button" aria-label="Fechar" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold flex items-center justify-center transition">×</button>
+        <button id="btn-close-install-modal" type="button" aria-label="Fechar" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 font-bold flex items-center justify-center transition">×</button>
       </div>
 
-      <div id="install-guide-ios" class="hidden space-y-3 text-sm text-slate-600">
-        <div class="flex items-center gap-3 p-3 rounded-2xl bg-slate-50 border border-slate-200/80">
-          <span class="w-7 h-7 rounded-full bg-royal-100 text-royal-700 font-extrabold text-xs flex items-center justify-center shrink-0">1</span>
-          <span>Toque em <strong>Compartilhar</strong> na barra do Safari.</span>
+      <div id="install-guide-ios" class="hidden space-y-3 text-sm text-slate-600 dark:text-slate-300">
+        <div class="flex items-center gap-3 p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80">
+          <span class="w-7 h-7 rounded-full bg-royal-100 dark:bg-royal-900/70 text-royal-700 dark:text-royal-300 font-extrabold text-xs flex items-center justify-center shrink-0">1</span>
+          <span>Toque em <strong class="text-slate-900 dark:text-white">Compartilhar</strong> na barra do Safari.</span>
         </div>
-        <div class="flex items-center gap-3 p-3 rounded-2xl bg-slate-50 border border-slate-200/80">
-          <span class="w-7 h-7 rounded-full bg-royal-100 text-royal-700 font-extrabold text-xs flex items-center justify-center shrink-0">2</span>
-          <span>Toque em <strong>Adicionar à Tela de Início</strong>.</span>
-        </div>
-      </div>
-
-      <div id="install-guide-other" class="space-y-3 text-sm text-slate-600">
-        <div class="flex items-center gap-3 p-3 rounded-2xl bg-slate-50 border border-slate-200/80">
-          <span class="w-7 h-7 rounded-full bg-royal-100 text-royal-700 font-extrabold text-xs flex items-center justify-center shrink-0">1</span>
-          <span>Abra o menu do navegador (<strong>⋮</strong> ou ícone na barra de endereço).</span>
-        </div>
-        <div class="flex items-center gap-3 p-3 rounded-2xl bg-slate-50 border border-slate-200/80">
-          <span class="w-7 h-7 rounded-full bg-royal-100 text-royal-700 font-extrabold text-xs flex items-center justify-center shrink-0">2</span>
-          <span>Escolha <strong>Instalar aplicativo</strong> ou <strong>Adicionar à tela inicial</strong>.</span>
+        <div class="flex items-center gap-3 p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80">
+          <span class="w-7 h-7 rounded-full bg-royal-100 dark:bg-royal-900/70 text-royal-700 dark:text-royal-300 font-extrabold text-xs flex items-center justify-center shrink-0">2</span>
+          <span>Toque em <strong class="text-slate-900 dark:text-white">Adicionar à Tela de Início</strong>.</span>
         </div>
       </div>
 
-      <button id="btn-ok-install-modal" type="button" class="mt-5 w-full py-2.5 rounded-2xl bg-royal-700 hover:bg-royal-800 text-white font-bold text-sm transition">
+      <div id="install-guide-other" class="space-y-3 text-sm text-slate-600 dark:text-slate-300">
+        <div class="flex items-center gap-3 p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80">
+          <span class="w-7 h-7 rounded-full bg-royal-100 dark:bg-royal-900/70 text-royal-700 dark:text-royal-300 font-extrabold text-xs flex items-center justify-center shrink-0">1</span>
+          <span>Abra o menu do navegador (<strong class="text-slate-900 dark:text-white">⋮</strong> ou ícone na barra de endereço).</span>
+        </div>
+        <div class="flex items-center gap-3 p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80">
+          <span class="w-7 h-7 rounded-full bg-royal-100 dark:bg-royal-900/70 text-royal-700 dark:text-royal-300 font-extrabold text-xs flex items-center justify-center shrink-0">2</span>
+          <span>Escolha <strong class="text-slate-900 dark:text-white">Instalar aplicativo</strong> ou <strong class="text-slate-900 dark:text-white">Adicionar à tela inicial</strong>.</span>
+        </div>
+      </div>
+
+      <button id="btn-ok-install-modal" type="button" class="mt-5 w-full py-2.5 rounded-2xl bg-royal-700 hover:bg-royal-800 dark:bg-royal-600 dark:hover:bg-royal-500 text-white font-bold text-sm transition">
         Entendi
       </button>
     </div>
@@ -838,7 +871,7 @@
   <!-- TOAST DISCRETO                                                        -->
   <!-- ===================================================================== -->
   <div id="toast" class="pointer-events-none fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] opacity-0 translate-y-2 transition-all duration-200">
-    <div id="toast-text" class="px-4 py-2.5 rounded-full bg-slate-900 text-white text-xs sm:text-sm font-bold shadow-xl"></div>
+    <div id="toast-text" class="px-4 py-2.5 rounded-full bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs sm:text-sm font-bold shadow-xl"></div>
   </div>
 
   <!-- ===================================================================== -->
@@ -868,7 +901,7 @@
       };
 
       // ===================================================================
-      // 0. PWA: ÍCONE DINÂMICO, MANIFEST E INSTALAÇÃO
+      // 0. PWA: ÍCONE DINÂMICO E INSTALAÇÃO
       // ===================================================================
 
       function createAppIconDataUrl(size) {
@@ -882,16 +915,13 @@
         ctx.save();
         ctx.scale(s, s);
 
-        // Fundo Azul Royal sólido (iOS/macOS aplicam o recorte arredondado nativamente)
         ctx.fillStyle = '#1D4ED8';
         ctx.fillRect(0, 0, 512, 512);
 
-        // Hastes verticais da banquinha
         ctx.fillStyle = '#0A2463';
         ctx.fillRect(110, 218, 20, 84);
         ctx.fillRect(382, 218, 20, 84);
 
-        // Toldo com 5 listras grossas (branco e azul-escuro) e borda arredondada
         const stripes = [
           { tx1: 114.0, tx2: 170.8, bx1: 74.0,  bx2: 146.8, color: '#FFFFFF' },
           { tx1: 170.8, tx2: 227.6, bx1: 146.8, bx2: 219.6, color: '#0A2463' },
@@ -913,7 +943,6 @@
           ctx.fill();
         });
 
-        // Função auxiliar para retângulos arredondados
         function fillRoundRect(x, y, w, h, r, color) {
           ctx.fillStyle = color;
           ctx.beginPath();
@@ -930,12 +959,10 @@
           ctx.fill();
         }
 
-        // Balcão branco + base azul-escura
         fillRoundRect(74, 288, 364, 26, 13, '#FFFFFF');
         fillRoundRect(96, 304, 320, 98, 8, '#FFFFFF');
         fillRoundRect(74, 394, 364, 20, 10, '#0A2463');
 
-        // Silhueta grande da coxinha (gota) em alto contraste
         ctx.fillStyle = '#FFFFFF';
         ctx.strokeStyle = '#0A2463';
         ctx.lineWidth = 20;
@@ -950,7 +977,6 @@
         ctx.fill();
         ctx.stroke();
 
-        // Texto R$ robusto no balcão
         ctx.fillStyle = '#0A2463';
         ctx.font = '900 84px Inter, -apple-system, BlinkMacSystemFont, Arial, sans-serif';
         ctx.textAlign = 'center';
@@ -979,31 +1005,6 @@
       }
 
       function initPWA() {
-        try {
-          const icon192 = createAppIconDataUrl(192);
-
-          const baseUrl = window.location.href.split('?')[0].replace(/[^/]*$/, '');
-          const manifestData = {
-            name: 'Caixa de Cantina',
-            short_name: 'Cantina',
-            start_url: window.location.href.split('?')[0],
-            scope: baseUrl,
-            display: 'standalone',
-            background_color: '#F8FAFC',
-            theme_color: '#1D4ED8',
-            icons: [
-              { src: `${baseUrl}icon.png?v=4`, sizes: '512x512', type: 'image/png', purpose: 'any maskable' },
-              { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' }
-            ]
-          };
-
-          const manifestBlob = new Blob([JSON.stringify(manifestData)], { type: 'application/manifest+json' });
-          const manifestLink = document.getElementById('pwa-manifest');
-          if (manifestLink) manifestLink.href = URL.createObjectURL(manifestBlob);
-        } catch (err) {
-          console.error('Erro ao inicializar PWA:', err);
-        }
-
         const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
         const installBtn = document.getElementById('btn-install-app');
         if (isStandalone && installBtn) {
@@ -1149,6 +1150,7 @@
 
         document.getElementById('input-customer-name').value = '';
         document.getElementById('input-qty').value = '1';
+        syncQtyLabel();
         document.getElementById('input-search').value = '';
 
         document.getElementById('view-home').classList.add('hidden');
@@ -1185,17 +1187,17 @@
           const paidCount = orders.filter(o => o.paid).length;
 
           return `
-            <div data-open-day="${day.id}" class="group cursor-pointer bg-white hover:border-royal-300 border border-slate-200/90 rounded-3xl p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-4">
+            <div data-open-day="${day.id}" class="group cursor-pointer bg-white dark:bg-slate-900 hover:border-royal-300 dark:hover:border-royal-700 border border-slate-200/90 dark:border-slate-800 rounded-3xl p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-4">
               <div class="flex items-start justify-between gap-2">
                 <div class="min-w-0">
-                  <h3 class="font-extrabold text-slate-900 text-base truncate group-hover:text-royal-700 transition">${escapeHtml(day.title)}</h3>
-                  <p class="text-xs font-semibold text-slate-400 mt-0.5 tabular-nums">${formatBRL(day.unitPrice)} / un</p>
+                  <h3 class="font-extrabold text-slate-900 dark:text-white text-base truncate group-hover:text-royal-700 dark:group-hover:text-royal-400 transition">${escapeHtml(day.title)}</h3>
+                  <p class="text-xs font-semibold text-slate-400 dark:text-slate-500 mt-0.5 tabular-nums">${formatBRL(day.unitPrice)} / un</p>
                 </div>
                 <button
                   type="button"
                   data-delete-day="${day.id}"
                   title="Excluir dia"
-                  class="w-8 h-8 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 flex items-center justify-center transition shrink-0"
+                  class="w-8 h-8 rounded-xl text-slate-400 dark:text-slate-500 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/60 flex items-center justify-center transition shrink-0"
                 >
                   <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.1">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
@@ -1203,12 +1205,12 @@
                 </button>
               </div>
 
-              <div class="flex items-end justify-between pt-3 border-t border-slate-100">
+              <div class="flex items-end justify-between pt-3 border-t border-slate-100 dark:border-slate-800">
                 <div class="flex items-center gap-2 text-xs font-bold">
-                  <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 tabular-nums">${paidCount} pago${paidCount === 1 ? '' : 's'}</span>
-                  ${pendingCount > 0 ? `<span class="px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 tabular-nums">${pendingCount} pendente${pendingCount === 1 ? '' : 's'}</span>` : ''}
+                  <span class="px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 tabular-nums">${paidCount} pago${paidCount === 1 ? '' : 's'}</span>
+                  ${pendingCount > 0 ? `<span class="px-2.5 py-1 rounded-full bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-400 tabular-nums">${pendingCount} pendente${pendingCount === 1 ? '' : 's'}</span>` : ''}
                 </div>
-                <span class="text-base font-extrabold text-royal-800 tabular-nums">${formatBRL(totalValue)}</span>
+                <span class="text-base font-extrabold text-royal-800 dark:text-royal-300 tabular-nums">${formatBRL(totalValue)}</span>
               </div>
             </div>
           `;
@@ -1219,17 +1221,24 @@
       // 3. MODAL NOVO DIA
       // ===================================================================
 
+      function updateQuickPriceButtonsUI(currentPriceStr) {
+        const val = parsePrice(currentPriceStr);
+        const hasVal = String(currentPriceStr || '').trim().length > 0;
+        document.querySelectorAll('.quick-price-btn').forEach(btn => {
+          const btnVal = Number(btn.dataset.quickPrice);
+          const isActive = hasVal && Math.abs(val - btnVal) < 0.001;
+          btn.className = isActive
+            ? 'quick-price-btn py-2 rounded-xl bg-royal-600 text-white active:scale-95 font-bold text-xs tabular-nums shadow-sm transition'
+            : 'quick-price-btn py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-royal-100 dark:hover:bg-royal-900/60 hover:text-royal-700 dark:hover:text-royal-300 active:scale-95 text-slate-700 dark:text-slate-200 font-bold text-xs tabular-nums transition';
+        });
+      }
+
       function openNewDayModal() {
-        const lastPrice = days.length ? days[0].unitPrice : 5;
         document.getElementById('modal-day-name').value = `Cantina - ${todayFormatted()}`;
         const priceInput = document.getElementById('modal-day-price');
-        priceInput.value = formatInputDecimal(lastPrice);
+        priceInput.value = '';
+        updateQuickPriceButtonsUI('');
         document.getElementById('modal-new-day').classList.remove('hidden');
-
-        setTimeout(() => {
-          priceInput.focus();
-          priceInput.select();
-        }, 60);
       }
 
       function closeNewDayModal() {
@@ -1249,14 +1258,14 @@
         const fab = document.getElementById('btn-mobile-calc-fab');
 
         if (tab === 'orders') {
-          tabOrders.className = 'py-2 rounded-xl text-sm font-bold flex items-center justify-center gap-2 bg-white text-royal-700 shadow-sm transition';
-          tabReport.className = 'py-2 rounded-xl text-sm font-bold flex items-center justify-center gap-2 text-slate-500 hover:text-slate-800 transition';
+          tabOrders.className = 'py-2 rounded-xl text-sm font-bold flex items-center justify-center gap-2 bg-white dark:bg-slate-900 text-royal-700 dark:text-royal-400 shadow-sm transition';
+          tabReport.className = 'py-2 rounded-xl text-sm font-bold flex items-center justify-center gap-2 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition';
           panelOrders.classList.remove('hidden');
           panelReport.classList.add('hidden');
           fab.classList.remove('hidden');
         } else {
-          tabReport.className = 'py-2 rounded-xl text-sm font-bold flex items-center justify-center gap-2 bg-white text-royal-700 shadow-sm transition';
-          tabOrders.className = 'py-2 rounded-xl text-sm font-bold flex items-center justify-center gap-2 text-slate-500 hover:text-slate-800 transition';
+          tabReport.className = 'py-2 rounded-xl text-sm font-bold flex items-center justify-center gap-2 bg-white dark:bg-slate-900 text-royal-700 dark:text-royal-400 shadow-sm transition';
+          tabOrders.className = 'py-2 rounded-xl text-sm font-bold flex items-center justify-center gap-2 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition';
           panelOrders.classList.add('hidden');
           panelReport.classList.remove('hidden');
           fab.classList.add('hidden');
@@ -1276,7 +1285,19 @@
         return isNaN(val) || val < 1 ? 1 : val;
       }
 
+      function syncQtyLabel() {
+        const qtyInput = document.getElementById('input-qty');
+        const label = document.getElementById('input-qty-label');
+        if (!qtyInput || !label) return;
+        const raw = String(qtyInput.value || '').trim();
+        const qty = parseInt(raw, 10);
+        const chars = Math.max(1, Math.min(3, raw.length || 1));
+        qtyInput.style.width = `${chars + 0.4}ch`;
+        label.textContent = qty === 1 ? 'salgado' : 'salgados';
+      }
+
       function updateNewOrderPreview() {
+        syncQtyLabel();
         const day = getCurrentDay();
         if (!day) return;
         const total = getDraftQty() * day.unitPrice;
@@ -1290,10 +1311,10 @@
 
         if (newOrderPaid) {
           btnPaid.className = 'px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 bg-emerald-600 text-white shadow-sm transition';
-          btnPending.className = 'px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 text-slate-600 hover:text-slate-900 transition';
+          btnPending.className = 'px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition';
         } else {
           btnPending.className = 'px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 bg-amber-500 text-white shadow-sm transition';
-          btnPaid.className = 'px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 text-slate-600 hover:text-slate-900 transition';
+          btnPaid.className = 'px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition';
         }
       }
 
@@ -1311,8 +1332,8 @@
         document.querySelectorAll('.filter-btn').forEach(btn => {
           const active = btn.dataset.filter === currentFilter;
           btn.className = active
-            ? 'filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-royal-700 text-white transition whitespace-nowrap'
-            : 'filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 transition whitespace-nowrap';
+            ? 'filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-royal-700 dark:bg-royal-600 text-white transition whitespace-nowrap'
+            : 'filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition whitespace-nowrap';
         });
 
         const filtered = orders.filter(o => {
@@ -1340,15 +1361,15 @@
           return `
             <div
               data-select-order="${order.id}"
-              class="px-4 sm:px-5 py-3.5 flex items-center justify-between gap-2.5 cursor-pointer transition ${isSelected ? 'bg-royal-50/90 ring-1 ring-inset ring-royal-200' : 'hover:bg-slate-50/80'}"
+              class="px-4 sm:px-5 py-3.5 flex items-center justify-between gap-2.5 cursor-pointer transition ${isSelected ? 'bg-royal-50/90 dark:bg-royal-950/60 ring-1 ring-inset ring-royal-200 dark:ring-royal-800' : 'hover:bg-slate-50/80 dark:hover:bg-slate-800/50'}"
             >
               <!-- Nome + Total Mobile -->
               <div class="min-w-0 flex-1">
                 <div class="flex items-center gap-2">
-                  ${isSelected ? '<span class="w-2 h-2 rounded-full bg-royal-600 shrink-0"></span>' : ''}
-                  <p class="font-bold text-slate-900 text-sm sm:text-base truncate">${escapeHtml(order.name)}</p>
+                  ${isSelected ? '<span class="w-2 h-2 rounded-full bg-royal-600 dark:bg-royal-400 shrink-0"></span>' : ''}
+                  <p class="font-bold text-slate-900 dark:text-white text-sm sm:text-base truncate">${escapeHtml(order.name)}</p>
                 </div>
-                <p class="sm:hidden text-xs font-bold text-royal-700 tabular-nums mt-0.5">${formatBRL(total)}</p>
+                <p class="sm:hidden text-xs font-bold text-royal-700 dark:text-royal-400 tabular-nums mt-0.5">${formatBRL(total)}</p>
               </div>
 
               <!-- Controle Quantidade -->
@@ -1357,19 +1378,19 @@
                   type="button"
                   data-order-minus="${order.id}"
                   aria-label="Diminuir"
-                  class="w-7 h-7 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm flex items-center justify-center transition"
+                  class="w-7 h-7 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-sm flex items-center justify-center transition"
                 >−</button>
-                <span class="w-7 text-center font-extrabold text-slate-800 text-sm tabular-nums">${order.qty}</span>
+                <span class="w-7 text-center font-extrabold text-slate-800 dark:text-slate-100 text-sm tabular-nums">${order.qty}</span>
                 <button
                   type="button"
                   data-order-plus="${order.id}"
                   aria-label="Aumentar"
-                  class="w-7 h-7 rounded-xl bg-royal-50 hover:bg-royal-100 text-royal-700 font-bold text-sm flex items-center justify-center transition"
+                  class="w-7 h-7 rounded-xl bg-royal-50 dark:bg-royal-950/80 hover:bg-royal-100 dark:hover:bg-royal-900 text-royal-700 dark:text-royal-300 font-bold text-sm flex items-center justify-center transition"
                 >+</button>
               </div>
 
               <!-- Total Desktop -->
-              <div class="hidden sm:block w-24 text-right font-extrabold text-slate-900 text-sm tabular-nums shrink-0">
+              <div class="hidden sm:block w-24 text-right font-extrabold text-slate-900 dark:text-white text-sm tabular-nums shrink-0">
                 ${formatBRL(total)}
               </div>
 
@@ -1381,8 +1402,8 @@
                 title="Alterar status de pagamento"
                 class="shrink-0 px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-1 transition ${
                   order.paid
-                    ? 'bg-emerald-50 hover:bg-emerald-100 text-emerald-700'
-                    : 'bg-amber-50 hover:bg-amber-100 text-amber-700'
+                    ? 'bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 text-emerald-700 dark:text-emerald-400'
+                    : 'bg-amber-50 dark:bg-amber-950/60 hover:bg-amber-100 dark:hover:bg-amber-900/60 text-amber-700 dark:text-amber-400'
                 }"
               >
                 ${order.paid
@@ -1397,7 +1418,7 @@
                 data-delete-order="${order.id}"
                 data-stop-select="true"
                 title="Excluir pedido"
-                class="w-8 h-8 shrink-0 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 flex items-center justify-center transition"
+                class="w-8 h-8 shrink-0 rounded-xl text-slate-400 dark:text-slate-500 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/60 flex items-center justify-center transition"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.1">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
@@ -1450,13 +1471,13 @@
           return `
             <div class="px-5 py-3 flex items-center justify-between gap-3">
               <div class="min-w-0">
-                <p class="font-bold text-slate-900 text-sm truncate">${escapeHtml(o.name)}</p>
-                <p class="text-xs font-semibold text-slate-400 tabular-nums">${o.qty}x · ${formatBRL(val)}</p>
+                <p class="font-bold text-slate-900 dark:text-white text-sm truncate">${escapeHtml(o.name)}</p>
+                <p class="text-xs font-semibold text-slate-400 dark:text-slate-500 tabular-nums">${o.qty}x · ${formatBRL(val)}</p>
               </div>
               <button
                 type="button"
                 data-rep-pay="${o.id}"
-                class="shrink-0 px-3.5 py-1.5 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold text-xs flex items-center gap-1 transition"
+                class="shrink-0 px-3.5 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 text-emerald-700 dark:text-emerald-400 font-bold text-xs flex items-center gap-1 transition"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
@@ -1577,11 +1598,11 @@
 
         if (selected) {
           targetLabel.textContent = selected.name;
-          targetDot.className = 'w-2 h-2 rounded-full bg-royal-600 shrink-0';
+          targetDot.className = 'w-2 h-2 rounded-full bg-royal-600 dark:bg-royal-400 shrink-0';
           clearTargetBtn.classList.remove('hidden');
         } else {
           targetLabel.textContent = 'Novo pedido';
-          targetDot.className = 'w-2 h-2 rounded-full bg-slate-400 shrink-0';
+          targetDot.className = 'w-2 h-2 rounded-full bg-slate-400 dark:bg-slate-500 shrink-0';
           clearTargetBtn.classList.add('hidden');
         }
 
@@ -1612,9 +1633,9 @@
         if (diff >= -0.001) {
           const safeDiff = Math.max(0, diff);
           changeLabel.textContent = 'Troco';
-          changeLabel.className = 'block text-[10px] font-bold uppercase tracking-wider text-emerald-600';
+          changeLabel.className = 'block text-[10px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400';
           changeValue.textContent = formatBRL(safeDiff);
-          changeValue.className = 'text-xl font-extrabold text-emerald-600 tabular-nums';
+          changeValue.className = 'text-xl font-extrabold text-emerald-600 dark:text-emerald-400 tabular-nums';
 
           if (selected && !selected.paid) {
             markPaidBtn.classList.remove('hidden');
@@ -1623,9 +1644,9 @@
           }
         } else {
           changeLabel.textContent = 'Falta';
-          changeLabel.className = 'block text-[10px] font-bold uppercase tracking-wider text-rose-500';
+          changeLabel.className = 'block text-[10px] font-bold uppercase tracking-wider text-rose-500 dark:text-rose-400';
           changeValue.textContent = formatBRL(Math.abs(diff));
-          changeValue.className = 'text-xl font-extrabold text-rose-600 tabular-nums';
+          changeValue.className = 'text-xl font-extrabold text-rose-600 dark:text-rose-400 tabular-nums';
           markPaidBtn.classList.add('hidden');
         }
       }
@@ -1672,7 +1693,7 @@
       // ===================================================================
 
       function bindEvents() {
-        // Baixar icon.png pelo rodapé (com clique real para o Safari não bloquear)
+        // Baixar icon.png pelo rodapé
         const btnDownloadIcon = document.getElementById('btn-download-icon');
         if (btnDownloadIcon) {
           btnDownloadIcon.addEventListener('click', downloadAppIcon);
@@ -1705,10 +1726,35 @@
           if (e.target.id === 'modal-new-day') closeNewDayModal();
         });
 
+        const modalPriceInput = document.getElementById('modal-day-price');
+        modalPriceInput.addEventListener('input', () => {
+          updateQuickPriceButtonsUI(modalPriceInput.value);
+        });
+
+        document.querySelectorAll('.quick-price-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const val = Number(btn.dataset.quickPrice);
+            modalPriceInput.value = formatInputDecimal(val);
+            updateQuickPriceButtonsUI(modalPriceInput.value);
+            modalPriceInput.blur();
+          });
+        });
+
         document.getElementById('form-new-day').addEventListener('submit', e => {
           e.preventDefault();
           const title = document.getElementById('modal-day-name').value.trim() || `Cantina - ${todayFormatted()}`;
-          const unitPrice = parsePrice(document.getElementById('modal-day-price').value);
+          const rawPrice = modalPriceInput.value.trim();
+          const unitPrice = parsePrice(rawPrice);
+
+          if (!rawPrice || unitPrice <= 0) {
+            showToast('Informe o valor do salgado');
+            modalPriceInput.focus();
+            return;
+          }
+
+          if (document.activeElement && typeof document.activeElement.blur === 'function') {
+            document.activeElement.blur();
+          }
 
           const newDay = {
             id: `day_${Date.now()}`,
@@ -1778,6 +1824,12 @@
         // Formulário Novo Pedido
         const nameInput = document.getElementById('input-customer-name');
         const qtyInput = document.getElementById('input-qty');
+        const qtyBox = document.getElementById('qty-box');
+
+        qtyBox.addEventListener('click', () => {
+          qtyInput.focus();
+          qtyInput.select();
+        });
 
         nameInput.addEventListener('input', () => {
           if (calcState.selectedOrderId) {
@@ -1796,6 +1848,14 @@
             renderOrders();
           }
           draftTouched = true;
+          updateNewOrderPreview();
+        });
+
+        qtyInput.addEventListener('blur', () => {
+          const val = parseInt(qtyInput.value, 10);
+          if (isNaN(val) || val < 1) {
+            qtyInput.value = '1';
+          }
           updateNewOrderPreview();
         });
 
@@ -1879,7 +1939,13 @@
           updateNewOrderStatusUI();
           updateNewOrderPreview();
           renderOrders();
-          nameInput.focus();
+
+          // Fecha o teclado do sistema automaticamente ao concluir o lançamento
+          nameInput.blur();
+          qtyInput.blur();
+          if (document.activeElement && typeof document.activeElement.blur === 'function') {
+            document.activeElement.blur();
+          }
         });
 
         // Filtros e Busca
